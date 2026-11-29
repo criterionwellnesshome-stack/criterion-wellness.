@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Library | Criterion CMS</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header"><a href="/admin/index.html" class="sidebar-brand"><img src="/images/criterion-logo-horizontal.png" alt="Criterion Wellness"></a></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="/admin/index.html" class="nav-item"><span class="nav-item-left"><span>Dashboard</span></span></a>
+        <div class="nav-section-title" style="margin-top:14px;">Content & Modules</div>
+        <a href="/admin/articles.html" class="nav-item"><span class="nav-item-left"><span>Articles</span></span></a>
+        <a href="/admin/resources.html" class="nav-item"><span class="nav-item-left"><span>Resources</span></span></a>
+        <a href="/admin/enquiries.html" class="nav-item"><span class="nav-item-left"><span>Enquiries</span></span></a>
+        <a href="/admin/forms.html" class="nav-item"><span class="nav-item-left"><span>Form Builder</span></span></a>
+        <a href="/admin/categories.html" class="nav-item"><span class="nav-item-left"><span>Categories</span></span></a>
+        <a href="/admin/media.html" class="nav-item active" aria-current="page"><span class="nav-item-left"><span>Media Library</span></span></a>
+        <div class="nav-section-title" style="margin-top:14px;">Administration</div>
+        <a href="/admin/staff.html" class="nav-item"><span class="nav-item-left"><span>Staff & Access</span></span></a>
+        <a href="/admin/settings.html" class="nav-item"><span class="nav-item-left"><span>Settings</span></span></a>
+      </nav>
+      <div class="sidebar-footer"><span>Criterion CMS v1.0</span><a href="/" target="_blank" rel="noopener" style="color:var(--admin-cream);text-decoration:none;">View Site &nearr;</a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">☰</button><h1 class="topbar-title">Media Library</h1></div>
+        <div class="topbar-right"><div class="user-profile-badge"><div class="user-avatar-circle" id="userAvatarLetter">A</div><div><div id="userProfileName" style="font-weight:600;font-size:.9rem;">Administrator</div><div id="userProfileRole" style="font-size:.75rem;color:var(--admin-text-muted);">Admin</div></div></div><button class="btn btn-secondary action-logout">Sign Out</button></div>
+      </header>
+      <main class="admin-content media-library-page">
+        <div class="content-header"><div><h2>Media Library</h2><p>Upload and manage images used in articles.</p></div></div>
+        <section class="card media-library-card">
+          <div id="mediaModalAlert"></div>
+          <form id="mediaUploadForm" class="media-upload-form">
+            <div class="form-group"><label for="mediaFileInput">Choose an image</label><input type="file" id="mediaFileInput" accept="image/jpeg,image/png,image/webp" required></div>
+            <button type="submit" class="btn btn-primary" id="uploadMediaBtn">Upload Image</button>
+          </form>
+          <p class="media-library-hint">JPEG, PNG or WebP. Maximum file size: 5 MB.</p>
+          <div class="media-grid" id="mediaLibraryGrid"><div class="media-grid-message">Loading media items...</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin/admin-shell.js"></script>
+  <script type="module" src="/js/admin/admin-media.js"></script>
+</body>
+</html>

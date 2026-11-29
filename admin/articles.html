@@ -81,8 +81,27 @@
       height: 100%;
       object-fit: cover;
     }
+    .media-card-item .media-card-label {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 7px 5px;
+      background: rgba(31, 77, 58, .88);
+      color: white;
+      font-size: .76rem;
+      text-align: center;
+      opacity: 0;
+      transition: opacity .15s ease;
+    }
+    .media-card-item:hover .media-card-label,
+    .media-card-item:focus-visible .media-card-label { opacity: 1; }
     .media-card-item.selected {
       outline: 3px solid var(--admin-primary);
+    }
+    @media (max-width: 640px) {
+      #mediaUploadForm { flex-direction: column; align-items: stretch !important; }
+      #mediaFileInput { width: 100%; min-width: 0; }
+      #uploadMediaBtn { width: 100%; }
+      .media-card-item .media-card-label { opacity: 1; }
     }
   </style>
 </head>
@@ -272,7 +291,7 @@
         <div id="categoryAlert"></div>
 
         <!-- Add Category Form -->
-        <form id="addCategoryForm" style="display: flex; gap: 10px; margin-bottom: 20px; align-items: flex-end;">
+        <form id="addCategoryForm" class="category-add-form">
           <div style="flex: 2;">
             <label style="font-size: 0.8rem; font-weight: 500; display: block; margin-bottom: 4px;">New Category Name</label>
             <input type="text" id="newCatName" class="form-control" placeholder="e.g. Herbal Nutrition" required>
@@ -283,8 +302,8 @@
         </form>
 
         <!-- Existing Categories Table -->
-        <div style="max-height: 320px; overflow-y: auto; border: 1px solid var(--admin-border); border-radius: 8px;">
-          <table class="admin-table" style="font-size: 0.85rem;">
+        <div class="category-table-wrap" style="max-height: 320px; overflow-y: auto;">
+          <table class="admin-table category-table" style="font-size: 0.85rem;">
             <thead>
               <tr>
                 <th>Category</th>

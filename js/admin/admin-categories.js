@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let pendingDeleteCatId = null;
   let cachedCategories = [];
 
+  // The same controller powers the inline modal on Articles and the standalone page.
+  if (categoryTableBody && !categoriesModal) loadCategoriesList();
+
   if (openCategoriesBtn && categoriesModal) {
     openCategoriesBtn.addEventListener('click', async () => {
       categoriesModal.classList.add('open');
@@ -88,14 +91,14 @@ document.addEventListener('DOMContentLoaded', () => {
         .map((cat) => {
           return `
             <tr>
-              <td><strong>${escapeHtml(cat.name)}</strong></td>
-              <td style="color: var(--admin-text-muted); font-family: monospace;">${escapeHtml(cat.slug)}</td>
-              <td>
+              <td data-label="Category"><strong>${escapeHtml(cat.name)}</strong></td>
+              <td data-label="Slug" style="color: var(--admin-text-muted); font-family: monospace;">${escapeHtml(cat.slug)}</td>
+              <td data-label="Articles">
                 <span class="badge" style="background: var(--admin-cream); color: var(--admin-primary); font-weight: 600;">
                   ${cat.article_count}
                 </span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Action" style="text-align: right;">
                 <button class="btn btn-secondary action-delete-cat" data-id="${cat.id}" data-name="${escapeAttr(cat.name)}" data-count="${cat.article_count}" style="padding: 4px 8px; font-size: 0.75rem; color: var(--admin-danger);">
                   Delete
                 </button>

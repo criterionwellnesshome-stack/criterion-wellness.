@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const mediaGrid = document.getElementById('mediaLibraryGrid');
   const mediaAlert = document.getElementById('mediaModalAlert');
 
+  // On the standalone Media Library page, load the grid as soon as it is ready.
+  if (mediaGrid && !mediaModal) loadMediaGrid();
+
   if (openMediaBtn && mediaModal) {
     openMediaBtn.addEventListener('click', async () => {
       mediaModal.classList.add('open');

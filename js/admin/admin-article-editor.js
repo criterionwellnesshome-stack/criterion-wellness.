@@ -242,9 +242,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       editorMediaGrid.innerHTML = items
         .map((item) => {
           return `
-            <div class="media-card-item" data-url="${escapeAttr(item.public_url)}" data-alt="${escapeAttr(item.alt_text || item.original_filename)}">
-              <img src="${escapeAttr(item.public_url)}" alt="${escapeAttr(item.alt_text || item.original_filename)}">
-            </div>
+            <button type="button" class="media-card-item" data-url="${escapeAttr(item.public_url)}" data-alt="${escapeAttr(item.alt_text || item.original_filename)}" aria-label="Select ${escapeAttr(item.original_filename)}">
+              <span class="media-card-label" style="position:static;display:block;flex:0 0 auto;width:100%;padding:7px 5px;background:var(--admin-primary);color:#fff;font-size:.76rem;font-weight:600;text-align:center;">Select image</span>
+              <img src="${escapeAttr(item.public_url)}" alt="">
+            </button>
           `;
         })
         .join('');

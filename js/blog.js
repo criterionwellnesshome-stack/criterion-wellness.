@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuredEl = document.getElementById('blogFeaturedArticle');
   const gridEl = document.getElementById('blogGrid');
   const paginationEl = document.getElementById('blogPagination');
-  const categoriesPillsEl = document.getElementById('blogCategoriesPills');
   const searchInput = document.getElementById('blogSearchInput');
 
   // Read URL query parameters
@@ -18,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Load initial data
-  loadCategories();
   loadArticles();
 
   // Search input debouncer
@@ -33,47 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loadArticles();
       }, 350);
     });
-  }
-
-  async function loadCategories() {
-    if (!categoriesPillsEl) return;
-    try {
-      const res = await fetch('/api/blog/categories');
-      if (!res.ok) return;
-      const data = await res.json();
-      const categories = data.categories || [];
-
-      let html = `
-        <button class="category-pill ${!currentCategory ? 'active' : ''}" data-category="">
-          All Categories
-        </button>
-      `;
-
-      categories.forEach((cat) => {
-        const isActive = currentCategory === cat.slug;
-        html += `
-          <button class="category-pill ${isActive ? 'active' : ''}" data-category="${escapeAttr(cat.slug)}">
-            ${escapeHtml(cat.name)} (${cat.published_article_count})
-          </button>
-        `;
-      });
-
-      categoriesPillsEl.innerHTML = html;
-
-      // Attach click events
-      categoriesPillsEl.querySelectorAll('.category-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          categoriesPillsEl.querySelectorAll('.category-pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentCategory = btn.getAttribute('data-category') || '';
-          currentPage = 1;
-          updateUrlParams();
-          loadArticles();
-        });
-      });
-    } catch (err) {
-      console.error('Failed to load categories:', err);
-    }
   }
 
   function formatArticleDate(isoDate) {
@@ -183,11 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
             currentSearch = '';
             currentPage = 1;
             if (searchInput) searchInput.value = '';
-            if (categoriesPillsEl) {
-              categoriesPillsEl.querySelectorAll('.category-pill').forEach((b) => b.classList.remove('active'));
-              const allBtn = categoriesPillsEl.querySelector('[data-category=""]');
-              if (allBtn) allBtn.classList.add('active');
-            }
             updateUrlParams();
             loadArticles();
           });
