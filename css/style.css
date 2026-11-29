@@ -552,7 +552,7 @@ header {
 .fertility-content p {
     font-size: 1rem;
     color: var(--color-text-muted);
-    margin-bottom: 16px;
+    margin-bottom: 0;
     line-height: 1.75;
 }
 
@@ -989,8 +989,13 @@ header {
 .supply-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: "content media";
     gap: clamp(32px, 5vw, 64px);
     align-items: center;
+}
+
+.supply-content {
+    grid-area: content;
 }
 
 .supply-content h2 {
@@ -1024,6 +1029,7 @@ header {
 }
 
 .supply-media {
+    grid-area: media;
     border-radius: 18px;
     overflow: hidden;
     height: clamp(320px, 35vw, 440px);
@@ -1649,6 +1655,7 @@ footer {
 
     .supply-wrap {
         grid-template-columns: 1fr;
+        grid-template-areas: "media" "content";
         gap: 35px;
     }
 
@@ -3678,11 +3685,16 @@ footer {
     }
 
     .supply-section {
+        padding-top: 0;
         padding-bottom: 0;
     }
 
     .supply-wrap {
-        gap: 24px;
+        gap: 0;
+    }
+
+    .supply-content {
+        padding: 28px 0 36px;
     }
 
     .cart-layout-grid, .checkout-layout-grid {
