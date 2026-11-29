@@ -153,48 +153,6 @@
           </div>
         </section>
 
-        <!-- System Status Card -->
-        <section class="table-card">
-          <div class="table-header">
-            <h3>System Status & Security Configuration</h3>
-          </div>
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Security & Architecture Component</th>
-                <th>Standard & Specification</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Password Cryptography</strong></td>
-                <td>PBKDF2-HMAC-SHA256 (600,000 iterations, 16-byte random salt)</td>
-                <td><span class="badge badge-active">Enforced</span></td>
-              </tr>
-              <tr>
-                <td><strong>Session Management</strong></td>
-                <td>256-bit entropy tokens, stored as SHA-256 digests in D1, HttpOnly/SameSite=Lax cookies</td>
-                <td><span class="badge badge-active">Active</span></td>
-              </tr>
-              <tr>
-                <td><strong>Brute-Force Protection</strong></td>
-                <td>5 failed attempts per 15 minutes enforces a 15-minute temporary lockout</td>
-                <td><span class="badge badge-active">Active</span></td>
-              </tr>
-              <tr>
-                <td><strong>Database Engine</strong></td>
-                <td>Cloudflare D1 (SQLite) with strict foreign keys & JSON validation</td>
-                <td><span class="badge badge-active">Connected</span></td>
-              </tr>
-              <tr>
-                <td><strong>Email Service Integration</strong></td>
-                <td>Pending transactional provider setup (SendGrid / Resend / MailChannels)</td>
-                <td><span class="badge badge-phase2">Pending Setup</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
       </main>
     </div>
   </div>

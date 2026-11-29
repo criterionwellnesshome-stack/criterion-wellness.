@@ -63,32 +63,71 @@ body {
   border-radius: var(--admin-radius-lg);
   border: 1px solid var(--admin-border);
   box-shadow: 0 12px 36px rgba(31, 77, 58, 0.08);
-  padding: 40px 36px;
+  padding: clamp(24px, 6vw, 40px) clamp(20px, 7vw, 36px);
 }
 
 .login-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 
 .login-header img {
-  height: 48px;
-  width: auto;
-  margin-bottom: 16px;
+  display: block;
+  height: 56px;
+  width: 56px;
+  margin: 0 auto 15px;
   object-fit: contain;
 }
 
 .login-header h1 {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   color: var(--admin-primary);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-.login-header p {
-  font-size: 0.9rem;
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap .form-control {
+  padding-right: 54px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--admin-text-muted);
-  margin-top: 4px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: var(--admin-accent-soft);
+  color: var(--admin-primary);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.password-toggle svg[hidden] {
+  display: none;
 }
 
 /* Form Groups & Inputs */
@@ -204,16 +243,6 @@ body {
   background-color: var(--admin-accent-soft);
   color: var(--admin-primary);
   border: 1px solid rgba(79, 138, 91, 0.25);
-}
-
-.recovery-notice {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--admin-border);
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--admin-text-muted);
-  line-height: 1.4;
 }
 
 /* ====================================================================

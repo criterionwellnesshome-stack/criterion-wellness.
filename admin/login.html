@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Staff Sign In — Criterion Holistic Wellness Home</title>
+  <title>Admin Portal — Criterion Wellness</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="stylesheet" href="/css/admin.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,8 @@
 <body class="login-page">
   <main class="login-card">
     <div class="login-header">
-      <img src="/images/criterion-logo-horizontal.png" alt="Criterion Holistic Wellness Home">
-      <h1>Administrative Portal</h1>
-      <p>Authorized staff authentication</p>
+      <img src="/images/emblem-bright.png" alt="Criterion Wellness">
+      <h1>Admin Portal</h1>
     </div>
 
     <div id="alertContainer"></div>
@@ -28,7 +27,6 @@
           id="email" 
           name="email" 
           class="form-control" 
-          placeholder="staff@criterionwellnesshome.com" 
           required 
           autocomplete="username"
         >
@@ -36,15 +34,35 @@
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input 
-          type="password" 
-          id="password" 
-          name="password" 
-          class="form-control" 
-          placeholder="••••••••••••" 
-          required 
-          autocomplete="current-password"
-        >
+        <div class="password-input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            required
+            autocomplete="current-password"
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            id="togglePassword"
+            aria-label="Show password"
+            aria-controls="password"
+            aria-pressed="false"
+          >
+            <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path>
+              <circle cx="12" cy="12" r="2.7"></circle>
+            </svg>
+            <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <path d="m3 3 18 18"></path>
+              <path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6.2 0 9.5 6 9.5 6a16.4 16.4 0 0 1-3.1 3.7"></path>
+              <path d="M6.2 6.8C3.8 8.4 2.5 12 2.5 12s3.3 6 9.5 6c1 0 1.9-.2 2.7-.4"></path>
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
@@ -52,10 +70,6 @@
       </button>
     </form>
 
-    <div class="recovery-notice">
-      <strong>Password Recovery Notice</strong><br>
-      Self-service password recovery is currently pending transactional email service configuration. If you require credentials or a password reset, please contact your system administrator.
-    </div>
   </main>
 
   <script type="module" src="/js/admin/admin-auth.js"></script>

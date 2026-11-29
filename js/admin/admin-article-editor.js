@@ -414,7 +414,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       saveStatusEl.textContent = 'All changes saved';
       showAlert(`Article successfully ${targetStatus === 'published' ? 'published' : 'saved'}!`, 'info');
 
-      if (!articleId && res?.article?.id) {
+      if (targetStatus === 'published') {
+        setTimeout(() => {
+          window.location.href = '/admin/index.html';
+        }, 600);
+      } else if (!articleId && res?.article?.id) {
         // Redirect to edit mode for newly created article
         setTimeout(() => {
           window.location.href = `/admin/article-editor.html?id=${res.article.id}`;

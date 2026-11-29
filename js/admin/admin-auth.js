@@ -6,6 +6,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('loginForm');
   const alertContainer = document.getElementById('alertContainer');
   const submitBtn = document.getElementById('submitBtn');
+  const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('togglePassword');
+
+  if (passwordInput && togglePasswordBtn) {
+    const eyeIcon = togglePasswordBtn.querySelector('.icon-eye');
+    const eyeOffIcon = togglePasswordBtn.querySelector('.icon-eye-off');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isVisible = passwordInput.type === 'text';
+      passwordInput.type = isVisible ? 'password' : 'text';
+      togglePasswordBtn.setAttribute('aria-pressed', String(!isVisible));
+      togglePasswordBtn.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+      if (eyeIcon) eyeIcon.hidden = !isVisible;
+      if (eyeOffIcon) eyeOffIcon.hidden = isVisible;
+      passwordInput.focus();
+    });
+  }
 
   // Check URL params for expired session notification
   const urlParams = new URLSearchParams(window.location.search);
