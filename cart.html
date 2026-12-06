@@ -3,50 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Review your selected Criterion herbal remedies, adjust quantities, and proceed to secure checkout.">
-    <title>Shopping Cart | The Criterion Holistic Wellness Home</title>
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="css/style.css?v=14.0">
+    <meta name="description" content="Review your Criterion Life direct-order herbal formulas before completing your order.">
+    <title>Your Cart | The Criterion Holistic Wellness Home</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/foundation.css?v=1.0">
+    <link rel="stylesheet" href="/css/pages.css?v=1.0">
 </head>
-<body class="cart-page">
-
-    <!-- Injection point for Navigation -->
+<body>
     <div id="nav-placeholder"></div>
 
-    <main class="page-main cart-main">
-        <div class="container">
-            <!-- Breadcrumb -->
-            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-                <a href="index.html">Home</a>
-                <span class="breadcrumb-sep">&gt;</span>
-                <a href="products.html">Products</a>
-                <span class="breadcrumb-sep">&gt;</span>
-                <span class="breadcrumb-current">Shopping Cart</span>
-            </nav>
-
-            <header class="cart-header">
-                <span class="section-tag">Order Review</span>
-                <h1 class="cart-title">Your Shopping Cart</h1>
-                <p class="cart-subtitle">Review your herbal remedies before proceeding to delivery and payment selection.</p>
-            </header>
-
-            <!-- Dynamic Cart Content Root -->
-            <div id="cart-root">
-                <!-- Injected dynamically by js/cart.js -->
+    <main>
+        <section class="inner-hero" style="padding-bottom: 24px;">
+            <div class="chwh-container">
+                <div class="inner-hero-copy">
+                    <nav class="chwh-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/index.html">Home</a>
+                        <span aria-hidden="true">&rsaquo;</span>
+                        <a href="/products.html">Products</a>
+                        <span aria-hidden="true">&rsaquo;</span>
+                        <span>Cart</span>
+                    </nav>
+                    <h1>Your cart</h1>
+                    <p>Review your direct-order formulas below. Consultation-required formulas are arranged after a free consultation.</p>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section class="band-white" style="padding-top: 12px; padding-bottom: 72px;">
+            <div class="chwh-container">
+                <div id="cart-root">
+                    <p style="color: var(--text-muted);">Loading your cart...</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Injection point for Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
-    <script src="js/components.js?v=8.0"></script>
-    <script src="js/catalog-data.js?v=8.0"></script>
-    <script src="js/cart.js?v=8.0"></script>
+    <script src="/js/components.js?v=10.0"></script>
+    <script src="/js/catalog-data.js?v=10.0"></script>
+    <script src="/js/cart.js?v=10.0"></script>
 </body>
 </html>

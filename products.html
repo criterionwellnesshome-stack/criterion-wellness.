@@ -3,67 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore Criterion's carefully prepared herbal formulas, fertility support blends, and natural wellness protocols.">
+    <meta name="description" content="Criterion Life herbal formulas — natural wellness support prepared with care and designed to be used alongside proper assessment.">
     <title>Products | The Criterion Holistic Wellness Home</title>
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="css/style.css?v=14.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/foundation.css?v=1.0">
+    <link rel="stylesheet" href="/css/pages.css?v=1.0">
 </head>
 <body>
-
-    <!-- Injection point for Navigation -->
     <div id="nav-placeholder"></div>
 
     <main>
-        <!-- PRODUCTS HERO -->
-        <header class="shop-hero">
-            <div class="container shop-hero-content">
-                <h1>Carefully Prepared Herbal Formulas</h1>
-                <p>Natural remedies developed according to traditional herbal wisdom, verified botanical sourcing, and sincere clinical practice to support fertility, hormonal harmony, and systemic wellness.</p>
-                
-                <!-- CATEGORY FILTERING -->
-                <div class="category-filter-bar" role="tablist" aria-label="Product Categories">
-                    <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Products</button>
-                    <button class="filter-pill" data-filter="male" role="tab" aria-selected="false">Male Reproductive Care</button>
-                    <button class="filter-pill" data-filter="female" role="tab" aria-selected="false">Female Reproductive Wellness</button>
-                    <button class="filter-pill" data-filter="systemic" role="tab" aria-selected="false">Systemic & Microbial Detox</button>
-                    <button class="filter-pill" data-filter="digestive" role="tab" aria-selected="false">Digestive & Gastrointestinal Wellness</button>
-                </div>
-            </div>
-        </header>
+        <!-- Compact White Hero + How Buying Works -->
+        <section class="inner-hero" style="padding-bottom: 24px;">
+            <div class="chwh-container">
+                <div class="inner-hero-copy">
+                    <nav class="chwh-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/index.html">Home</a>
+                        <span aria-hidden="true">&rsaquo;</span>
+                        <span>Products</span>
+                    </nav>
+                    <h1>Criterion Life herbal formulas</h1>
+                    <p>Natural wellness support, prepared with care and designed to be used alongside proper assessment, never instead of it.</p>
 
-        <!-- PRODUCT CATALOG GRID -->
-        <section class="catalog-section">
-            <div class="container">
-                <div class="product-card-grid" id="catalog-products-grid">
-                    <!-- Dynamic ProductCard components rendered by js/products.js from js/catalog-data.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- CONSULTATION CTA -->
-        <section class="need-help-cta">
-            <div class="container">
-                <div class="need-help-box">
-                    <h2>Not Sure Which Product Is Right for You?</h2>
-                    <p>Some of our formulations are part of a targeted clinical protocol. If you're unsure which product is appropriate for your specific situation, our practitioners are here to guide you before you make a decision.</p>
-                    <div style="margin-top: 24px;">
-                        <a href="consultation.html" class="btn btn-secondary">Book a Consultation</a>
+                    <div class="buying-guide-grid" style="margin-top: 6px;">
+                        <div class="buying-guide-box">
+                            <strong style="color: var(--green-soft);">Order directly</strong>
+                            <span>Available to order online.</span>
+                        </div>
+                        <div class="buying-guide-box">
+                            <strong style="color: var(--brown);">After consultation</strong>
+                            <span>Supplied after a short, free consultation.</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Sticky Category Chips -->
+        <div class="chip-bar-wrap">
+            <div class="chwh-container">
+                <nav class="chip-bar" id="shop-category-chips" aria-label="Filter products by category">
+                    <button type="button" class="chip is-active" data-filter="all">All</button>
+                    <button type="button" class="chip" data-filter="men">For men</button>
+                    <button type="button" class="chip" data-filter="women">For women</button>
+                    <button type="button" class="chip" data-filter="infections">Infections</button>
+                    <button type="button" class="chip" data-filter="general">General wellness</button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Product Grid (Populated from js/catalog-data.js) -->
+        <section class="band-white" style="padding-top: 28px;">
+            <div class="chwh-container">
+                <div class="shop-grid" id="shop-products-grid">
+                    <!-- Populated dynamically by js/products.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Not sure which is right for you? (Tint) -->
+        <section class="band-tint">
+            <div class="chwh-container">
+                <div class="band-head" data-reveal>
+                    <h2>Not sure which is right for you?</h2>
+                    <p>Tell us about your situation. We'll help you choose, or tell you if a formula isn't needed.</p>
+                </div>
+                <div class="cta-stack">
+                    <a href="/consultation.html" class="chwh-btn chwh-btn-primary">Book a free consultation</a>
+                    <p class="cta-wa-quiet">Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20would%20like%20guidance%20on%20which%20Criterion%20Life%20formula%20is%20right%20for%20me." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsible Use Note (White) -->
+        <section class="band-white" style="padding: 24px 0 36px;">
+            <div class="chwh-container">
+                <p class="responsible-note">Herbal dietary supplements. Not intended to diagnose, treat or cure any disease. Speak to us before use if you are pregnant, breastfeeding, taking medication or managing a health condition.</p>
+            </div>
+        </section>
     </main>
 
-    <!-- Injection point for Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
-    <script src="js/components.js?v=9.0"></script>
-    <script src="js/catalog-data.js?v=9.0"></script>
-    <script src="js/products.js?v=9.0"></script>
+    <script src="/js/components.js?v=10.0"></script>
+    <script src="/js/catalog-data.js?v=10.0"></script>
+    <script src="/js/products.js?v=10.0"></script>
 </body>
 </html>

@@ -1,29 +1,92 @@
-<header>
-    <nav class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/criterion-logo-horizontal.png?v=3" alt="The Criterion Holistic Wellness Home" class="logo-img logo-img-desktop">
-                <img src="images/emblem-bright.png" alt="The Criterion Holistic Wellness Home" class="logo-img logo-img-mobile">
+<header class="site-header" id="site-header">
+    <div class="site-nav-inner">
+        <a href="/index.html" class="site-logo-link" aria-label="Criterion Holistic Wellness Home — Home">
+            <img src="/design/assets/logo.png" alt="Criterion Holistic Wellness Home" class="site-logo-full">
+            <img src="/design/assets/logo-icon.png" alt="Criterion Holistic Wellness Home" class="site-logo-icon">
+        </a>
+
+        <nav aria-label="Main navigation">
+            <ul class="site-desktop-nav">
+                <li>
+                    <button type="button" class="site-nav-dropdown-btn" id="fertility-dropdown-btn" aria-expanded="false" aria-controls="fertility-dropdown-menu">
+                        Fertility Care
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <ul class="site-nav-dropdown" id="fertility-dropdown-menu">
+                        <li><a href="/consultation.html">Overview</a></li>
+                        <li><a href="/male-fertility.html">Male fertility</a></li>
+                        <li><a href="/female-reproductive-health.html">Female reproductive health</a></li>
+                        <li><a href="/sexual-health.html">Sexual health</a></li>
+                        <li><a href="/reproductive-infections.html">Reproductive infections</a></li>
+                        <li><a href="/tests-and-investigations.html">Tests &amp; investigations</a></li>
+                    </ul>
+                </li>
+                <li><a href="/products.html" class="site-nav-link">Products</a></li>
+                <li><a href="/education.html" class="site-nav-link">Resources</a></li>
+                <li><a href="/about.html" class="site-nav-link">About</a></li>
+                <li><a href="/contact.html" class="site-nav-link">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="site-header-actions">
+            <a href="/cart.html" class="site-cart-link" aria-label="View shopping cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 4h2l2.4 11h11L21 7H6.2"/>
+                    <circle cx="9" cy="19" r="1.4"/>
+                    <circle cx="18" cy="19" r="1.4"/>
+                </svg>
+                <span class="site-cart-badge" id="cart-count" data-count="0">0</span>
             </a>
+
+            <a href="/consultation.html" class="chwh-btn chwh-btn-primary site-header-cta">Book a free consultation</a>
+
+            <button type="button" class="site-menu-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 8h16M4 16h16"/>
+                </svg>
+            </button>
         </div>
-        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="consultation.html">Consultation</a></li>
-            <li><a href="education.html">Resources</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li>
-                <a href="cart.html" class="nav-cart" aria-label="View Shopping Cart">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    (<span id="cart-count">0</span>)
-                </a>
-            </li>
-        </ul>
-    </nav>
+    </div>
 </header>
+
+<div class="mobile-drawer-scrim" id="mobile-drawer-scrim" aria-hidden="true"></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="mobile-drawer-head">
+        <a href="/index.html" class="site-logo-link" aria-label="Criterion Holistic Wellness Home">
+            <img src="/design/assets/logo.png" alt="Criterion Holistic Wellness Home" style="height: 36px; width: auto;">
+        </a>
+        <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
+    </div>
+
+    <ul class="mobile-drawer-nav">
+        <li>
+            <button type="button" class="mobile-drawer-accordion-btn" id="mobile-fertility-btn" aria-expanded="false" aria-controls="mobile-fertility-list">
+                Fertility Care
+                <span aria-hidden="true" id="mobile-fertility-icon">+</span>
+            </button>
+            <ul class="mobile-drawer-sublist" id="mobile-fertility-list">
+                <li><a href="/consultation.html">Overview</a></li>
+                <li><a href="/male-fertility.html">Male fertility</a></li>
+                <li><a href="/female-reproductive-health.html">Female reproductive health</a></li>
+                <li><a href="/sexual-health.html">Sexual health</a></li>
+                <li><a href="/reproductive-infections.html">Reproductive infections</a></li>
+                <li><a href="/tests-and-investigations.html">Tests &amp; investigations</a></li>
+            </ul>
+        </li>
+        <li><a href="/products.html" class="mobile-drawer-link">Products</a></li>
+        <li><a href="/education.html" class="mobile-drawer-link">Resources</a></li>
+        <li><a href="/about.html" class="mobile-drawer-link">About</a></li>
+        <li><a href="/contact.html" class="mobile-drawer-link">Contact</a></li>
+    </ul>
+
+    <div class="mobile-drawer-ctas">
+        <a href="/consultation.html" class="chwh-btn chwh-btn-primary">Book a free consultation</a>
+        <p class="cta-wa-quiet" style="text-align: center;">
+            Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+        </p>
+    </div>
+</aside>

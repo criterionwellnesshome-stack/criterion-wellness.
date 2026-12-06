@@ -3,268 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Criterion Holistic Wellness Home — Supporting better health through natural wellness, fertility care, herbal products, and informed guidance.">
+    <meta name="description" content="Criterion Holistic Wellness Home helps men, women and couples understand fertility and reproductive health concerns with clear guidance, the right tests and natural wellness support.">
     <title>The Criterion Holistic Wellness Home</title>
     <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="css/style.css?v=15.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <!-- Fonts: Preconnect + Cinzel & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+    <!-- Stage 1 Foundation + Stage 2 Homepage -->
+    <link rel="stylesheet" href="/css/foundation.css?v=1.0">
+    <link rel="stylesheet" href="/css/home.css?v=1.0">
 </head>
 <body>
 
-    <!-- Injection point for Navigation -->
     <div id="nav-placeholder"></div>
 
     <main>
-        <!-- 1. HERO SECTION -->
-        <section class="hero-campaign-section">
-            <!-- Full Bleed Integrated Background Visual Layer -->
-            <div class="hero-full-backdrop" aria-hidden="true">
-                <div class="hero-backdrop-image"></div>
-                <div class="hero-backdrop-gradient"></div>
-            </div>
+        <!-- 1. HERO (Deep green + brand pattern; no hero photo until real seedling arrives) -->
+        <section class="home-hero" id="home-hero">
+            <div class="chwh-container">
+                <div class="home-hero-content">
+                    <h1>Trying to conceive? Let's understand why first.</h1>
 
-            <div class="container hero-campaign-content">
-                <div class="hero-editorial-left">
-                    <!-- Sequential Animated Words Showcase (PEACE -> JOY -> VITALITY -> FOR YOU) -->
-                    <div class="hero-text-sequence-stage" id="hero-text-sequence-stage" aria-hidden="true">
-                        <div class="hero-sequence-word-wrap">
-                            <span class="hero-sequence-word word-primary" id="hero-active-word">PEACE.</span>
-                        </div>
-                    </div>
+                    <!-- Signature Moment #1: Heartbeat line -->
+                    <svg viewBox="0 0 320 40" class="heartbeat-svg" aria-hidden="true">
+                        <path class="heartbeat-path" pathLength="400" d="M0 22 H110 l8 0 l6 -14 l8 26 l8 -30 l7 18 h12 c6-10 18-10 18 0 c0-10 12-10 18 0 c0 8-18 16-18 16 c0 0-18-8-18-16 M172 22 H320"/>
+                    </svg>
 
-                    <!-- Final Settled Stacked State (Permanent) -->
-                    <h1 class="hero-editorial-words" id="hero-final-words">
-                        <span class="word-primary word-peace">PEACE.</span>
-                        <span class="word-primary word-joy">JOY.</span>
-                        <span class="word-primary word-vitality">VITALITY.</span>
-                        <span class="word-accent word-foryou">FOR YOU.</span>
-                    </h1>
-                    
-                    <p class="hero-editorial-subtext">
-                        Better health through natural and holistic care, fertility support, and informed guidance.
+                    <p class="home-hero-lead">
+                        Criterion helps men, women and couples understand fertility and reproductive health concerns, with clear guidance, the right tests and natural wellness support chosen for your situation.
                     </p>
 
-                    <div class="hero-editorial-ctas">
-                        <a href="products.html" class="btn btn-primary">Explore Our Products</a>
-                        <a href="consultation.html" class="btn btn-outline">Book a Consultation</a>
+                    <div class="cta-pair">
+                        <a href="/consultation.html" class="chwh-btn chwh-btn-on-green">Book a free consultation</a>
+                        <a href="#home-process-section" id="hero-how-it-works" class="chwh-btn chwh-btn-on-green-outline">See how it works</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. FERTILITY & REPRODUCTIVE WELLNESS -->
-        <section class="fertility-section">
-            <div class="container">
-                <div class="fertility-card-wrap">
-                    <div class="fertility-content">
-                        <h2>Fertility & Reproductive Wellness</h2>
-                        <p>We support individuals and couples navigating fertility and reproductive wellness with personalized guidance, relevant health information, appropriate testing, and natural wellness support tailored to their circumstances.</p>
+        <!-- 2. NUMBERS BAND (Layout B, White) -->
+        <section class="home-numbers" aria-label="Criterion in numbers">
+            <div class="chwh-container">
+                <div class="numbers-grid" id="home-numbers-grid" data-reveal>
+                    <div class="number-cell">
+                        <span class="chwh-number" data-count-up="8" data-count-suffix="+">8+</span>
+                        <span class="number-caption">Years in practice</span>
+                    </div>
+                    <div class="number-cell">
+                        <span class="chwh-number" data-count-up="1300" data-count-suffix="+">1,300+</span>
+                        <span class="number-caption">Patients supported</span>
+                    </div>
+                    <div class="number-cell">
+                        <span class="chwh-number" data-count-up="30" data-count-suffix="+">30+</span>
+                        <span class="number-caption">States across Nigeria</span>
+                    </div>
+                    <div class="number-cell">
+                        <span class="chwh-number" data-count-up="25" data-count-suffix="">25</span>
+                        <span class="number-caption">Countries our formulas have reached</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. AREAS OF FOCUS (CONSOLIDATED TO 4 VISUALLY DISTINCT BLOCKS) -->
-        <section class="focus-section">
-            <div class="container">
-                <div class="section-heading text-left">
-                    <h2>Areas of Focus</h2>
-                    <p>Structured natural wellness pathways tailored to individual needs, responsible care, and professional practice.</p>
+        <!-- 3. HOW WE CAN HELP — Signature Moment #2: Five Greens (Layout I, White) -->
+        <section class="home-help">
+            <div class="chwh-container">
+                <div class="home-section-head home-section-head--split" data-reveal>
+                    <h2>How we can help</h2>
+                    <p>Support for men, women and couples.</p>
                 </div>
 
-                <div class="focus-grid-4">
-                    <!-- 01: Fertility & Reproductive Wellness -->
-                    <article class="focus-block focus-tone-ivory">
-                        <div class="focus-tone-bar bar-green"></div>
-                        <h3>Fertility & Reproductive Wellness</h3>
-                        <p>Personalized clinical support for individuals and couples navigating fertility, hormonal harmony, and conception.</p>
-                        <a href="consultation.html" class="focus-card-link">Explore Fertility Care &rarr;</a>
-                    </article>
+                <div class="five-greens" id="five-greens">
+                    <a href="/male-fertility.html" class="fg-panel is-open" aria-expanded="true">
+                        <div class="fg-panel-top">
+                            <span class="fg-panel-title">Male fertility</span>
+                            <span class="fg-panel-toggle" aria-hidden="true">&minus;</span>
+                        </div>
+                        <div class="fg-panel-body">
+                            <span class="fg-panel-desc">Low sperm count, poor motility or morphology, azoospermia and hormonal concerns.</span>
+                            <span class="fg-panel-cta">Learn more &rarr;</span>
+                        </div>
+                    </a>
 
-                    <!-- 02: Natural Medicine & Herbal Care -->
-                    <article class="focus-block focus-tone-sage">
-                        <div class="focus-tone-bar bar-sage"></div>
-                        <h3>Natural Medicine & Herbal Care</h3>
-                        <p>Carefully prepared herbal remedies and practical guidance developed to support natural healing and systemic vitality.</p>
-                        <a href="products.html" class="focus-card-link">Explore Herbal Care &rarr;</a>
-                    </article>
+                    <a href="/female-reproductive-health.html" class="fg-panel" aria-expanded="false">
+                        <div class="fg-panel-top">
+                            <span class="fg-panel-title">Female reproductive health</span>
+                            <span class="fg-panel-toggle" aria-hidden="true">+</span>
+                        </div>
+                        <div class="fg-panel-body">
+                            <span class="fg-panel-desc">Irregular cycles, ovulation concerns, PCOS, fibroids and hormonal balance.</span>
+                            <span class="fg-panel-cta">Learn more &rarr;</span>
+                        </div>
+                    </a>
 
-                    <!-- 03: Herbal Processing & Supply -->
-                    <article class="focus-block focus-tone-earth">
-                        <div class="focus-tone-bar bar-brown"></div>
-                        <h3>Herbal Processing & Supply</h3>
-                        <p>Raw botanical materials, custom milling, processing, packaging, and encapsulation for practitioners and wellness businesses.</p>
-                        <a href="contact.html" class="focus-card-link">Explore Supply & Processing &rarr;</a>
-                    </article>
+                    <a href="/sexual-health.html" class="fg-panel" aria-expanded="false">
+                        <div class="fg-panel-top">
+                            <span class="fg-panel-title">Sexual health</span>
+                            <span class="fg-panel-toggle" aria-hidden="true">+</span>
+                        </div>
+                        <div class="fg-panel-body">
+                            <span class="fg-panel-desc">Libido, erectile concerns, stamina and intimate reproductive wellbeing.</span>
+                            <span class="fg-panel-cta">Learn more &rarr;</span>
+                        </div>
+                    </a>
 
-                    <!-- 04: Education & Health Literacy -->
-                    <article class="focus-block focus-tone-linen">
-                        <div class="focus-tone-bar bar-linen"></div>
-                        <h3>Education & Health Literacy</h3>
-                        <p>Empowering patient decisions through clear, accessible clinical education, wellness articles, guides, and webinars.</p>
-                        <a href="education.html" class="focus-card-link">Explore Resources &rarr;</a>
-                    </article>
+                    <a href="/reproductive-infections.html" class="fg-panel" aria-expanded="false">
+                        <div class="fg-panel-top">
+                            <span class="fg-panel-title">Reproductive infections</span>
+                            <span class="fg-panel-toggle" aria-hidden="true">+</span>
+                        </div>
+                        <div class="fg-panel-body">
+                            <span class="fg-panel-desc">Persistent pelvic or seminal infections that can affect fertility for men and women.</span>
+                            <span class="fg-panel-cta">Learn more &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a href="/tests-and-investigations.html" class="fg-panel" aria-expanded="false">
+                        <div class="fg-panel-top">
+                            <span class="fg-panel-title">Understanding your results</span>
+                            <span class="fg-panel-toggle" aria-hidden="true">+</span>
+                        </div>
+                        <div class="fg-panel-body">
+                            <span class="fg-panel-desc">Plain-language help with semen analysis, hormone profiles, scans and infection screening.</span>
+                            <span class="fg-panel-cta">Learn more &rarr;</span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- 4. WHAT MAKES OUR APPROACH DIFFERENT (EDITORIAL PRESENTATION) -->
-        <section class="values-editorial-section">
-            <div class="container">
-                <div class="values-editorial-wrap">
-                    <div class="values-anchor-block">
-                        <h2 class="values-anchor-title">What Makes Our Approach Different</h2>
-                        <p class="values-anchor-statement">
-                            <strong>Truth before profit, always.</strong> We do not promise what we cannot deliver. Good wellness practice begins with how you treat people.
-                        </p>
+        <!-- 4. UNDERSTAND FIRST. THEN GUIDE. — Signature Moment #3: Roofline + Filling Timeline -->
+        <section class="roofline-band" id="home-process-section">
+            <div class="chwh-container">
+                <div class="home-process-head" data-reveal>
+                    <h2>Understand first. Then guide.</h2>
+                    <p>We don't rush to conclusions, and we don't promise what we can't deliver. Every consultation follows the same careful process.</p>
+                </div>
+
+                <div class="process-timeline">
+                    <span class="timeline-track" aria-hidden="true"></span>
+                    <span class="timeline-fill" id="timeline-fill" aria-hidden="true"></span>
+
+                    <div class="timeline-steps">
+                        <div class="timeline-step is-reached">
+                            <span class="timeline-badge" aria-hidden="true">1</span>
+                            <span class="timeline-roman" aria-hidden="true">I</span>
+                            <div class="timeline-copy">
+                                <strong>Listen</strong>
+                                <span>Fill in the consultation form, tell us your concern and attach any recent test results.</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="timeline-badge" aria-hidden="true">2</span>
+                            <span class="timeline-roman" aria-hidden="true">II</span>
+                            <div class="timeline-copy">
+                                <strong>Assess</strong>
+                                <span>We review everything and get back to you by call or WhatsApp within 24 hours. If a test would help, we'll tell you which one to do at a laboratory near you.</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="timeline-badge" aria-hidden="true">3</span>
+                            <span class="timeline-roman" aria-hidden="true">III</span>
+                            <div class="timeline-copy">
+                                <strong>Guide</strong>
+                                <span>We explain what's going on in plain language and recommend a clear next step, including natural wellness support where suitable.</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="timeline-badge" aria-hidden="true">4</span>
+                            <span class="timeline-roman" aria-hidden="true">IV</span>
+                            <div class="timeline-copy">
+                                <strong>Support</strong>
+                                <span>We stay with you, with follow-up and check-ins throughout your journey.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-stack">
+                    <a href="/consultation.html" class="chwh-btn chwh-btn-on-green">Book a free consultation</a>
+                    <p class="cta-wa-quiet cta-wa-quiet--on-green">Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. WHAT MAKES OUR APPROACH DIFFERENT — Signature Moment #4: Stacking Value Cards -->
+        <section class="home-values">
+            <div class="chwh-container">
+                <div class="home-values-layout">
+                    <div class="home-values-intro" data-reveal>
+                        <h2>What makes our approach different</h2>
+                        <p>Good wellness practice begins with how you treat people.</p>
                     </div>
 
-                    <div class="values-editorial-grid">
-                        <div class="value-item">
-                            <h4>Honesty</h4>
-                            <p>Clear communication, even when it is uncomfortable.</p>
+                    <div class="values-deck">
+                        <div class="value-card value-card--1" style="--idx: 0">
+                            <strong class="value-card-title">Sincerity</strong>
+                            <span class="value-card-text">Truth before profit, always.</span>
                         </div>
-                        <div class="value-item">
-                            <h4>Clarity</h4>
-                            <p>Health education that enlightens, not confuses.</p>
+                        <div class="value-card value-card--2" style="--idx: 1">
+                            <strong class="value-card-title">Integrity</strong>
+                            <span class="value-card-text">We do not promise what we cannot deliver.</span>
                         </div>
-                        <div class="value-item">
-                            <h4>Ethical Practice</h4>
-                            <p>Right actions guided by conscience and faith.</p>
+                        <div class="value-card value-card--3" style="--idx: 2">
+                            <strong class="value-card-title">Honesty</strong>
+                            <span class="value-card-text">Clear communication, even when it's uncomfortable.</span>
                         </div>
-                        <div class="value-item">
-                            <h4>Patience</h4>
-                            <p>True healing respects time and biological process.</p>
+                        <div class="value-card value-card--4" style="--idx: 3">
+                            <strong class="value-card-title">Clarity</strong>
+                            <span class="value-card-text">Health education that enlightens, not confuses.</span>
                         </div>
-                        <div class="value-item">
-                            <h4>Excellence</h4>
-                            <p>High standards in care, detail, and botanical delivery.</p>
+                        <div class="value-card value-card--5" style="--idx: 4">
+                            <strong class="value-card-title">Patience</strong>
+                            <span class="value-card-text">True healing respects time and process.</span>
                         </div>
-                        <div class="value-item">
-                            <h4>Trust</h4>
-                            <p>Relationships built on safety, privacy, and confidence.</p>
+                        <div class="value-card value-card--6" style="--idx: 5">
+                            <strong class="value-card-title">Trust</strong>
+                            <span class="value-card-text">Relationships built on safety and confidence.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. HOW WE WORK (CONNECTED PROCESS FLOW) -->
-        <section class="how-section">
-            <div class="container">
-                <div class="section-heading text-left">
-                    <h2>Understand First. Then Guide.</h2>
-                    <p class="process-lead-statement">We don't rush to conclusions. We don't promise what we can't deliver. We follow a thoughtful process to understand how best deliver the care you deserves.</p>
-                </div>
-
-                <div class="process-flow-row">
-                    <div class="process-flow-step">
-                        <div class="process-num-circle">01</div>
-                        <h3>Listen</h3>
-                        <p>We begin by understanding your concerns, history and needs.</p>
+        <!-- 6. WHO IS CRITERION (Layout A, Tint — DESIGN.md Section 13) -->
+        <section class="home-who">
+            <div class="chwh-container">
+                <div class="home-who-layout">
+                    <div class="home-who-copy" data-reveal>
+                        <h2>Who is Criterion?</h2>
+                        <p>Criterion Holistic Wellness Home is led by Naturopath Oyekole Abdullah Andrew, an experienced natural medicine practitioner dedicated to helping individuals and couples achieve better health, harmony and fulfilment in their personal and reproductive lives.</p>
+                        <ul class="home-who-creds">
+                            <li>
+                                <svg class="home-who-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                <span>Licensed to practise by the Federal Government of Nigeria and the Lagos State Ministry of Health</span>
+                            </li>
+                            <li>
+                                <svg class="home-who-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                <span>Author of more than 25 books on natural medicine, reproductive health and marriage</span>
+                            </li>
+                            <li>
+                                <svg class="home-who-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                <span>More than 8 years in practice; marital counsellor and public speaker</span>
+                            </li>
+                        </ul>
+                        <a href="/about.html#lead-practitioner" class="home-who-link">Read his full profile &rarr;</a>
                     </div>
-                    <div class="process-flow-step">
-                        <div class="process-num-circle">02</div>
-                        <h3>Assess</h3>
-                        <p>Where appropriate, we consider relevant health records and test results to understand your situation.</p>
-                    </div>
-                    <div class="process-flow-step">
-                        <div class="process-num-circle">03</div>
-                        <h3>Guide</h3>
-                        <p>We provide clear, responsible guidance based on the nature of your clinical needs.</p>
-                    </div>
-                    <div class="process-flow-step">
-                        <div class="process-num-circle">04</div>
-                        <h3>Support</h3>
-                        <p>We encourage appropriate follow-up and continued care throughout your healing journey.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- 6. OUR PRODUCTS -->
-        <section class="featured-products-section">
-            <div class="container">
-                <div class="section-heading text-left">
-                    <h2>Our Products</h2>
-                    <p>Explore our range of Criterion herbal and natural wellness products, developed to support different health and wellness needs.</p>
-                </div>
-
-                <div class="product-card-grid" id="homepage-featured-grid">
-                    <!-- Populated dynamically by js/products.js from single source of truth js/catalog-data.js -->
-                </div>
-
-                <div style="text-align: center; margin-top: 36px;">
-                    <a href="products.html" class="btn btn-primary">View All Products</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. HERBAL SUPPLY & PROCESSING -->
-        <section class="supply-section">
-            <div class="container">
-                <div class="supply-wrap">
-                    <div class="supply-media">
-                        <img src="images/herbal-processing-supply.jpg" alt="Herbal raw materials, milling, and processing" loading="lazy">
-                    </div>
-                    <div class="supply-content">
-                        <h2>Herbal Supply & Processing</h2>
-                        <p>Our Herbal Supply & Processing Division supports practitioners, wellness businesses and other organisations with access to herbal raw materials and processing services.</p>
-                        <p style="font-weight: 600; color: var(--color-primary); margin-bottom: 12px;">Our growing capabilities include:</p>
-                        
-                        <div class="capability-list">
-                            <span class="capability-pill">Raw herbal materials</span>
-                            <span class="capability-pill">Powdered herbal materials</span>
-                            <span class="capability-pill">Processing</span>
-                            <span class="capability-pill">Packaging</span>
-                            <span class="capability-pill">Encapsulation</span>
-                            <span class="capability-pill">B2B supply</span>
-                        </div>
-
-                        <p>Whether you need herbal materials for your practice, products for your business, or processing support, our supply division is being built to serve growing demand.</p>
-                        
-                        <div style="margin-top: 25px;">
-                            <a href="contact.html?topic=supply" class="btn btn-secondary">Explore Herbal Supply</a>
-                        </div>
+                    <div class="home-who-video-slot" data-src="/assets/videos/who-is-criterion.mp4">
+                        <span class="home-who-play-circle" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>
+                        </span>
+                        <span class="image-slot-label">UPLOAD HERE &middot; EXPLAINER VIDEO &middot; 9:16</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 8. EDUCATION & RESOURCES -->
-        <section class="resources-section">
-            <div class="container">
-                <div class="resources-card">
-                    <h2>Better Information Leads to Better Decisions.</h2>
-                    <p>We believe health education should make things clearer, not more confusing. Through articles, webinars, guides, books and educational content, we share practical information about fertility, natural medicine, herbal wellness and healthier living.</p>
-                    <a href="education.html" class="btn btn-outline">Explore Resources</a>
+        <!-- 7. OUR PRODUCTS (Layout F, White — Real products from js/catalog-data.js) -->
+        <section class="home-products">
+            <div class="chwh-container">
+                <div class="home-products-head" data-reveal>
+                    <div>
+                        <h2>Our products</h2>
+                        <p>Criterion Life herbal formulas, designed to support reproductive wellness alongside proper assessment. Some are available only after a consultation.</p>
+                    </div>
+                    <a href="/products.html" class="home-products-viewall home-products-viewall--desktop">View all products &rarr;</a>
+                </div>
+
+                <div class="home-products-rail" id="homepage-featured-grid">
+                    <!-- Populated dynamically by js/home.js from js/catalog-data.js -->
+                </div>
+
+                <a href="/products.html" class="home-products-viewall home-products-viewall--mobile">View all products &rarr;</a>
+            </div>
+        </section>
+
+        <!-- 7b. IN THEIR WORDS — Patient Stories Strip (White; hidden while fewer than 2 consented stories exist) -->
+        <section class="home-stories" id="home-stories" aria-label="In their words" hidden>
+            <div class="chwh-container">
+                <div class="home-stories-head">
+                    <h2>In their words</h2>
+                    <a href="/education.html#stories" class="home-stories-all">All patient stories &rarr;</a>
+                </div>
+                <div class="home-stories-grid" id="home-stories-grid"></div>
+                <p class="home-stories-note">Shared with permission. Individual experiences vary.</p>
+            </div>
+        </section>
+
+        <!-- 8. COMMON QUESTIONS (Layout G — Accordion, Tint) -->
+        <section class="home-faq">
+            <div class="chwh-container">
+                <div class="home-faq-layout">
+                    <h2 data-reveal>Common questions</h2>
+
+                    <div class="faq-list">
+                        <details class="faq-item" open>
+                            <summary>
+                                <span>Is the consultation really free?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Yes. Fill in the form and we'll get back to you within 24 hours at no cost. If a test is needed, we'll tell you which one, and you can do it at any laboratory near you.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>
+                                <span>Do I have to come to Ilorin?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>No. You can consult with us by phone or WhatsApp from anywhere in Nigeria or abroad. If you prefer an in-person visit, our clinic at 106 University Road, Tanke, Ilorin is open Monday to Saturday, 9am–5pm.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>
+                                <span>Do you see men too?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Yes. We support men, women and couples. Male factors are involved in many fertility journeys, so we regularly review semen analysis results and guide both partners where helpful.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>
+                                <span>Is my information kept private?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Yes. Everything you share—including your health history and laboratory results—is kept strictly confidential and used only by our care team to guide your consultation.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>
+                                <span>Can you guarantee pregnancy?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>No. We never promise what we cannot deliver. Every fertility journey is different, and our commitment is honest assessment, clear guidance and responsible natural wellness support.</p>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 9. FINAL CTA -->
-        <section class="final-cta-section">
-            <div class="container final-cta-content">
-                <h2>Your Wellness Deserves Clarity and Care.</h2>
-                <p>Whether you are seeking fertility support, exploring natural wellness, looking for the right product, or interested in our herbal supply services, we're here to help you take the next appropriate step.</p>
-                <div class="final-cta-buttons">
-                    <a href="products.html" class="btn btn-primary">Explore Products</a>
-                    <a href="consultation.html" class="btn btn-outline-white">Book a Consultation</a>
+        <!-- 9. CLOSING CTA BAND (Layout H, Deep Green + Roofline + Heartbeat Divider) -->
+        <section class="roofline-band home-closing">
+            <div class="chwh-container">
+                <div class="home-closing-inner" data-reveal>
+                    <svg viewBox="0 0 320 40" class="heartbeat-svg heartbeat-svg--closing" aria-hidden="true">
+                        <path class="heartbeat-path" pathLength="400" d="M0 22 H110 l8 0 l6 -14 l8 26 l8 -30 l7 18 h12 c6-10 18-10 18 0 c0-10 12-10 18 0 c0 8-18 16-18 16 c0 0-18-8-18-16 M172 22 H320"/>
+                    </svg>
+                    <h2>You don't have to figure this out alone.</h2>
+                    <p>Tell us what's going on. We'll help you understand it and decide the next step together.</p>
+                    <div class="cta-stack cta-stack--center">
+                        <a href="/consultation.html" class="chwh-btn chwh-btn-on-green">Book a free consultation</a>
+                        <p class="cta-wa-quiet cta-wa-quiet--on-green">Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Injection point for Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
-    <script src="js/components.js?v=9.0"></script>
-    <script src="js/catalog-data.js?v=9.0"></script>
-    <script src="js/products.js?v=9.0"></script>
-    <script src="js/hero-animation.js?v=9.0"></script>
+    <script src="/js/components.js?v=11.0"></script>
+    <script src="/js/catalog-data.js?v=10.0"></script>
+    <script src="/js/testimonials-data.js?v=1.0"></script>
+    <script src="/js/home.js?v=2.0"></script>
 </body>
 </html>

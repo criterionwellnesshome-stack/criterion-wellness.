@@ -3,78 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Request a personal clinical consultation with The Criterion Holistic Wellness Home practitioners for fertility care, reproductive health, and natural remedies.">
-    <title>Book a Consultation | The Criterion Holistic Wellness Home</title>
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="css/style.css?v=14.0">
+    <meta name="description" content="Book a free, private consultation with Criterion Holistic Wellness Home. Share your concern and any recent test results—we reply within 24 hours.">
+    <title>Book a Free Consultation | The Criterion Holistic Wellness Home</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/foundation.css?v=1.0">
+    <link rel="stylesheet" href="/css/pages.css?v=1.0">
 </head>
-<body class="consultation-page">
-
-    <!-- Injection point for Navigation -->
+<body>
     <div id="nav-placeholder"></div>
 
-    <main class="page-main consult-main">
-        <div class="container">
-            <!-- Breadcrumbs -->
-            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-                <a href="index.html">Home</a>
-                <span class="breadcrumb-sep">&gt;</span>
-                <span class="breadcrumb-current">Book a Consultation</span>
-            </nav>
+    <main>
+        <!-- Compact White Hero + 3 Facts -->
+        <section class="inner-hero" style="padding-bottom: 24px;">
+            <div class="chwh-container">
+                <div class="inner-hero-copy">
+                    <nav class="chwh-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/index.html">Home</a>
+                        <span aria-hidden="true">&rsaquo;</span>
+                        <span>Consultation</span>
+                    </nav>
+                    <h1>Book a free consultation</h1>
+                    <p>Tell us what's going on and share any recent test results. We'll get back to you by call or WhatsApp within 24 hours.</p>
 
-            <header class="consult-header text-center">
-                <h1 class="consult-title">Request a Consultation</h1>
-                <p class="consult-subtitle">
-                    Share your health focus with our clinical herbal team. We will review your inquiry with clinical discretion and coordinate your consultation.
-                </p>
-
-                <!-- Multi-Step Progress Bar -->
-                <div class="consult-stepper" id="consult-stepper" aria-label="Consultation Steps">
-                    <div class="consult-step-node current" data-step="1">
-                        <span class="step-num">1</span>
-                        <span class="step-label">Concern</span>
+                    <div class="consult-facts">
+                        <span class="consult-fact">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>
+                            Free
+                        </span>
+                        <span class="consult-fact">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>
+                            Reply within 24 hours
+                        </span>
+                        <span class="consult-fact">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>
+                            Private
+                        </span>
                     </div>
-                    <div class="consult-step-line" data-line="1"></div>
-                    <div class="consult-step-node" data-step="2">
-                        <span class="step-num">2</span>
-                        <span class="step-label">Details</span>
-                    </div>
-                    <div class="consult-step-line" data-line="2"></div>
-                    <div class="consult-step-node" data-step="3">
-                        <span class="step-num">3</span>
-                        <span class="step-label">Documents</span>
-                    </div>
-                    <div class="consult-step-line" data-line="3"></div>
-                    <div class="consult-step-node" data-step="4">
-                        <span class="step-num">4</span>
-                        <span class="step-label">Method</span>
-                    </div>
-                    <div class="consult-step-line" data-line="4"></div>
-                    <div class="consult-step-node" data-step="5">
-                        <span class="step-num">5</span>
-                        <span class="step-label">Summary</span>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Dynamic Consultation Flow Container -->
-            <div class="consult-flow-container">
-                <div id="consult-flow-root">
-                    <!-- Populated dynamically by js/consultation.js -->
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- 5-Step Interactive Form -->
+        <section class="band-white" style="padding-top: 12px;">
+            <div class="chwh-container">
+                <div class="consult-wrap">
+                    <div class="consult-progress" id="consult-progress" aria-label="Consultation form progress">
+                        <div class="consult-progress-step is-active" data-pstep="1">
+                            <span class="consult-progress-bar"></span>
+                            <span class="consult-progress-label">Concern</span>
+                        </div>
+                        <div class="consult-progress-step" data-pstep="2">
+                            <span class="consult-progress-bar"></span>
+                            <span class="consult-progress-label">Details</span>
+                        </div>
+                        <div class="consult-progress-step" data-pstep="3">
+                            <span class="consult-progress-bar"></span>
+                            <span class="consult-progress-label">Results</span>
+                        </div>
+                        <div class="consult-progress-step" data-pstep="4">
+                            <span class="consult-progress-bar"></span>
+                            <span class="consult-progress-label">Contact</span>
+                        </div>
+                        <div class="consult-progress-step" data-pstep="5">
+                            <span class="consult-progress-bar"></span>
+                            <span class="consult-progress-label">Review</span>
+                        </div>
+                    </div>
+
+                    <div id="consult-flow-root">
+                        <!-- Rendered by js/consultation.js -->
+                    </div>
+
+                    <p class="cta-wa-quiet" style="margin-top: 18px; text-align: center;">
+                        Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Happens Next (Tint) -->
+        <section class="band-tint">
+            <div class="chwh-container">
+                <div class="band-head" data-reveal>
+                    <h2>What happens next</h2>
+                </div>
+                <div class="next-steps-list">
+                    <div class="next-step-item">
+                        <span class="next-step-num" aria-hidden="true">1</span>
+                        <div>
+                            <strong style="display: block; font-size: 0.9375rem; color: var(--green-deep);">We review your request</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Including any results you attached.</span>
+                        </div>
+                    </div>
+                    <div class="next-step-item">
+                        <span class="next-step-num" aria-hidden="true">2</span>
+                        <div>
+                            <strong style="display: block; font-size: 0.9375rem; color: var(--green-deep);">We get back to you</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">By call or WhatsApp, within 24 hours.</span>
+                        </div>
+                    </div>
+                    <div class="next-step-item">
+                        <span class="next-step-num" aria-hidden="true">3</span>
+                        <div>
+                            <strong style="display: block; font-size: 0.9375rem; color: var(--green-deep);">A clear next step</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">An explanation, and which tests are worth doing, if any.</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.8125rem; color: var(--text-muted);">
+                    Clinic visits are also welcome: Monday to Saturday, 9am–5pm, 106 University Road, Tanke, Ilorin.
+                </p>
+            </div>
+        </section>
     </main>
 
-    <!-- Injection point for Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
-    <script src="js/components.js?v=9.0"></script>
-    <script src="js/consultation.js?v=9.0"></script>
+    <script src="/js/components.js?v=10.0"></script>
+    <script src="/js/consultation.js?v=10.0"></script>
 </body>
 </html>
