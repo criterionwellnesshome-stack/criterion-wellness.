@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="pdp-summary">
-            <span class="shop-card-cat" style="font-size: 0.75rem;">${product.category.toUpperCase()}</span>
+            <span class="shop-card-cat" style="font-size: var(--type-label);">${product.category.toUpperCase()}</span>
             <h1 style="margin: 0;">${product.name}</h1>
             <p style="margin: 0; color: var(--text-muted);">${product.shortDescription}</p>
 
@@ -84,19 +84,19 @@ document.addEventListener('DOMContentLoaded', () => {
     <section class="band-tint">
       <div class="chwh-container" style="max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
         <div>
-          <h2 style="font-size: 1.35rem; margin: 0 0 8px;">About this formula</h2>
+          <h2 style="margin: 0 0 8px;">About this formula</h2>
           <p style="margin: 0; color: var(--text);">${product.fullDescription}</p>
         </div>
 
         <div>
-          <h2 style="font-size: 1.35rem; margin: 0 0 8px;">Designed to support</h2>
+          <h2 style="margin: 0 0 8px;">Designed to support</h2>
           <ul style="padding-left: 20px; line-height: 1.75; color: var(--text);">
             ${(product.supportAreas || []).map((area) => `<li>${area}</li>`).join('')}
           </ul>
         </div>
 
         <div>
-          <h2 style="font-size: 1.35rem; margin: 0 0 8px;">How to use</h2>
+          <h2 style="margin: 0 0 8px;">How to use</h2>
           <p style="margin: 0; color: var(--text);">${product.usage?.recommended || ''} ${product.usage?.instructions || ''}</p>
         </div>
       </div>
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <section class="band-white">
       <div class="chwh-container" style="display: flex; flex-direction: column; gap: 36px;">
         <div>
-          <h2 style="font-size: 1.35rem; margin: 0 0 12px;">Product information</h2>
+          <h2 style="margin: 0 0 12px;">Product information</h2>
           <div class="pdp-spec-table">
             <div class="pdp-spec-row"><span>Form</span><span>${info.form || product.form}</span></div>
             <div class="pdp-spec-row"><span>Pack size</span><span>${info.packSize || product.packSize}</span></div>
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div style="max-width: 680px; display: flex; flex-direction: column; gap: 10px;">
-          <h2 style="font-size: 1.35rem; margin: 0;">Quality &amp; safety</h2>
+          <h2 style="margin: 0;">Quality &amp; safety</h2>
           <p style="margin: 0; color: var(--text);">Regulatory status: ${quality.regulatoryStatus || 'NAFDAC application in progress.'}</p>
           <p style="margin: 0; color: var(--text);">${safety.warnings || 'Speak to us before use if you take regular medication or manage a health condition. Keep out of reach of children.'}</p>
           <p class="responsible-note">Herbal dietary supplement. Not intended to diagnose, treat or cure any disease.</p>
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ${relatedItems.length > 0 ? `
           <div>
-            <h2 style="font-size: 1.35rem; margin: 0 0 18px;">Related formulas</h2>
+            <h2 style="margin: 0 0 18px;">Related formulas</h2>
             <div class="shop-grid">
               ${relatedItems.map((rp) => {
                 const rImg = (rp.images && rp.images[0]) ? `/${rp.images[0].replace(/^\//, '')}` : '';

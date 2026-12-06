@@ -85,13 +85,15 @@ text on the two light steps.
 
 | Role | Mobile | Desktop | Font |
 |---|---|---|---|
-| H1 | 30–32px / 1.18 | 50px / 1.14 | Cinzel 700, deep green |
-| H2 | 25–26px / 1.2 | 36–38px / 1.2 | Cinzel 700 |
-| H3 / card title | 16–18px / 1.35 | 18–22px | Montserrat 600, deep green |
-| Body | 15–16px / 1.6–1.65 | 17–18px / 1.65–1.7 | Montserrat 500 |
-| Article body | 16px / 1.75 | 17px / 1.75, max 680px wide | Montserrat 500 |
-| Small label | 11–12px, uppercase, 1.4–2px tracking | same | Montserrat 600, brown |
-| Big number | 38px | 52px | Cinzel 700, deep green |
+| H1 | 34px / 1.15 | 60px / 1.15 | Cinzel 700, deep green |
+| H2 | 28px / 1.2 | 42px / 1.2 | Cinzel 700 |
+| Card & list titles (H3) | 17px / 1.35 | 19px / 1.35 | Montserrat 600, deep green |
+| Body text | 17px / 1.6–1.65 | 18px / 1.6–1.65 | Montserrat 500 |
+| Article body | 18px / 1.75 | 19px / 1.75, max 680px wide | Montserrat 500 |
+| Secondary lines (descriptions, meta, captions) | 15px minimum | 15px minimum | Montserrat 500 |
+| Small labels, tags & chips | 12–13px minimum (nothing below 12px) | 12–13px minimum | Montserrat 600, brown / green |
+| Buttons | 16px (height unchanged) | 16px | Montserrat 600 |
+| Numbers band figures | 42px | 60px | Cinzel 700, deep green |
 
 Use `clamp()` for fluid sizes. `font-display: swap`. Preload Cinzel 700.
 
@@ -243,7 +245,7 @@ document.querySelectorAll('[data-reveal]').forEach((el, i) => { el.classList.add
   reproductive health, Sexual health, Reproductive infections, Tests & investigations) · `Products` ·
   `Resources` · `About` · `Contact`, plus the `Book a free consultation` button and the cart. Mobile: logo,
   cart and menu button; the full-screen menu ends with both CTAs.
-- **Buttons:** 52px tall on mobile (full width), 8px radius, Montserrat 600 15px. Primary: deep green fill,
+- **Buttons:** 52px tall on mobile (full width), 8px radius, Montserrat 600 16px. Primary: deep green fill,
   white text. Secondary: 1.5px deep green outline. On deep green: white fill / white outline.
 - **Floating WhatsApp button:** 56px white circle with a 1.5px deep green ring and a deep green icon (so it shows on
   both white and deep green sections), bottom-right, on every page, opens
@@ -411,7 +413,7 @@ dashboard: sales and payments, patients and wellness guides, inventory, expendit
 **same tokens** in a quieter, work-focused mode:
 
 - **Type:** Montserrat only (400/500/600). Cinzel only for the logo and, at most, the page title.
-  Body 14px, table text 13–14px, labels 12px.
+  Body 15px, table text 14–15px, labels 12px (nothing below 12px).
 - **Colour:** white and #F6F8F7 (or `--tint`) surfaces; deep green for the primary button, the active nav item and
   links; soft green for success; brown for "pending" or "needs attention"; one muted red, #A33A2E, for
   errors and destructive actions only. No green scale, pattern, roofline or heartbeat in admin.

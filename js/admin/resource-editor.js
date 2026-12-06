@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     alertBanner.textContent = msg;
     alertBanner.style.display = 'block';
     alertBanner.style.background = isSuccess ? 'rgba(79, 138, 91, 0.15)' : 'rgba(201, 59, 43, 0.15)';
-    alertBanner.style.color = isSuccess ? '#1f4d3a' : '#c93b2b';
+    alertBanner.style.color = isSuccess ? '#1F5E3B' : '#A33A2E';
     alertBanner.style.border = `1px solid ${isSuccess ? 'rgba(79, 138, 91, 0.3)' : 'rgba(201, 59, 43, 0.3)'}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

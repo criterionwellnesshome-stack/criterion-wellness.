@@ -55,14 +55,12 @@
 .home-hero h1 {
   color: var(--white);
   margin: 0;
-  font-size: clamp(1.95rem, 4.4vw, 3.5rem);
-  line-height: 1.16;
 }
 
 .home-hero-lead {
   margin: 0;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.68;
+  font-size: var(--type-body);
+  line-height: 1.65;
   color: rgba(255, 255, 255, 0.88);
   max-width: 560px;
 }
@@ -169,10 +167,6 @@
   gap: 8px;
 }
 
-.number-cell .chwh-number {
-  font-size: clamp(2rem, 8.2vw, 3.25rem);
-}
-
 .number-cell:nth-child(1),
 .number-cell:nth-child(3) {
   border-right: 1px solid var(--line);
@@ -184,13 +178,23 @@
 }
 
 .number-caption {
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   line-height: 1.3;
   letter-spacing: 0;
   text-transform: none;
   color: var(--text-muted);
   font-weight: 500;
   max-width: 100%;
+}
+
+@media (max-width: 379px) {
+  .home-numbers .chwh-container {
+    padding: 0 12px;
+  }
+
+  .number-cell {
+    padding: 18px 4px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -213,9 +217,9 @@
   }
 
   .number-caption {
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    max-width: 180px;
+    font-size: var(--type-secondary);
+    letter-spacing: 0;
+    max-width: 200px;
   }
 }
 
@@ -290,12 +294,12 @@
 
 .fg-panel-title {
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: var(--type-title);
   line-height: 1.35;
 }
 
 .fg-panel-toggle {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 500;
   line-height: 1;
   flex-shrink: 0;
@@ -313,26 +317,26 @@
 }
 
 .fg-panel.is-open .fg-panel-title {
-  font-size: 1rem;
+  font-size: var(--type-title);
 }
 
 .fg-panel.is-open .fg-panel-body {
-  max-height: 200px;
+  max-height: 260px;
   opacity: 1;
   margin-top: 10px;
 }
 
 .fg-panel-desc {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--type-secondary);
   line-height: 1.55;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .fg-panel-cta {
   display: inline-block;
   margin-top: 14px;
-  font-size: 0.8125rem;
+  font-size: var(--type-secondary);
   font-weight: 600;
 }
 
@@ -394,13 +398,13 @@
   }
 
   .fg-panel-desc {
-    font-size: 1rem;
+    font-size: var(--type-body);
     line-height: 1.6;
-    max-width: 420px;
+    max-width: 440px;
   }
 
   .fg-panel-cta {
-    font-size: 0.875rem;
+    font-size: var(--type-secondary);
     margin-top: 16px;
   }
 }
@@ -526,12 +530,12 @@
 
 .timeline-copy strong {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--type-title);
   color: var(--white);
 }
 
 .timeline-copy span {
-  font-size: 0.875rem;
+  font-size: var(--type-secondary);
   line-height: 1.58;
   color: var(--on-green-muted);
 }
@@ -658,15 +662,15 @@
   display: block;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--type-title);
   margin-bottom: 6px;
 }
 
 .value-card-text {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--type-secondary);
   line-height: 1.55;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .value-card--6 .value-card-text {
@@ -932,7 +936,7 @@
 }
 
 .chwh-product-cat {
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   letter-spacing: 1.4px;
   text-transform: uppercase;
   font-weight: 600;
@@ -941,7 +945,7 @@
 
 .chwh-product-name {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--type-title);
   line-height: 1.35;
   color: var(--green-deep);
 }
@@ -958,12 +962,12 @@
 .chwh-product-price {
   font-weight: 600;
   color: var(--black);
-  font-size: 0.9375rem;
+  font-size: var(--type-secondary);
 }
 
 .chwh-product-tag {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--type-label);
+  font-weight: 600;
 }
 
 .chwh-product-tag--direct {
@@ -1072,19 +1076,19 @@
 
 .home-story-quote {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.65;
   color: var(--text);
 }
 
 .home-story-meta {
-  font-size: 0.8125rem;
+  font-size: var(--type-secondary);
   color: var(--text-muted);
 }
 
 .home-stories-note {
   margin: 20px 0 0;
-  font-size: 0.75rem;
+  font-size: var(--type-chip);
   color: var(--text-muted);
 }
 
@@ -1144,7 +1148,7 @@
   align-items: center;
   gap: 16px;
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: var(--type-title);
   color: var(--green-deep);
 }
 
@@ -1165,7 +1169,7 @@
 
 .faq-item p {
   margin: 12px 0 0;
-  font-size: 0.9375rem;
+  font-size: var(--type-secondary);
   line-height: 1.65;
   color: var(--text-muted);
 }

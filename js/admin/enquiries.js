@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="font-weight: 600; color: var(--admin-primary);">${escapeHtml(e.full_name)}</div>
               <div class="enquiry-contact-links">
                 <a href="tel:${escapeHtml(e.phone)}" class="contact-icon-link" title="Call">📞 ${escapeHtml(e.phone)}</a>
-                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="contact-icon-link" title="WhatsApp" style="color: #25d366;">💬 WhatsApp</a>` : ''}
+                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="contact-icon-link" title="WhatsApp" style="color: #1F5E3B;">💬 WhatsApp</a>` : ''}
                 ${e.email ? `<a href="mailto:${escapeHtml(e.email)}" class="contact-icon-link" title="Email">✉️ Email</a>` : ''}
               </div>
             </td>

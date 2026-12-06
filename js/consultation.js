@@ -60,7 +60,7 @@ function renderStep1(root) {
   root.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 6px;">
       <span class="chwh-label">STEP 1 OF 5</span>
-      <h2 style="font-size: 1.35rem; margin: 0;">What would you like to talk about?</h2>
+      <h2 style="margin: 0;">What would you like to talk about?</h2>
     </div>
 
     <div class="consult-radio-list" role="radiogroup" aria-label="Select your concern">
@@ -93,7 +93,7 @@ function renderStep2(root) {
   root.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px;">
       <span class="chwh-label">STEP 2 OF 5</span>
-      <h2 style="font-size: 1.35rem; margin: 0;">Tell us a bit about yourself</h2>
+      <h2 style="margin: 0;">Tell us a bit about yourself</h2>
     </div>
 
     <form id="consult-step2-form">
@@ -149,14 +149,14 @@ function renderStep3(root) {
   root.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px;">
       <span class="chwh-label">STEP 3 OF 5</span>
-      <h2 style="font-size: 1.35rem; margin: 0;">Attach recent test results (optional)</h2>
-      <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">If you have a semen analysis, hormone report, scan or lab culture, you can select it here or send it directly on WhatsApp after submitting.</p>
+      <h2 style="margin: 0;">Attach recent test results (optional)</h2>
+      <p style="margin: 0; font-size: var(--type-secondary); color: var(--text-muted);">If you have a semen analysis, hormone report, scan or lab culture, you can select it here or send it directly on WhatsApp after submitting.</p>
     </div>
 
     <div class="chwh-field">
       <label for="c-file">Test result file (PDF, JPG or PNG — max 5MB)</label>
       <input type="file" id="c-file" accept=".pdf,image/jpeg,image/png" style="padding: 10px;">
-      <div id="c-file-status" style="font-size: 0.8125rem; color: var(--green-deep); margin-top: 6px;">
+      <div id="c-file-status" style="font-size: var(--type-secondary); color: var(--green-deep); margin-top: 6px;">
         ${consultState.documentMeta ? `Selected: ${escapeHtml(consultState.documentMeta.name)} (${consultState.documentMeta.size})` : 'No file selected (optional).'}
       </div>
     </div>
@@ -207,7 +207,7 @@ function renderStep4(root) {
   root.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
       <span class="chwh-label">STEP 4 OF 5</span>
-      <h2 style="font-size: 1.35rem; margin: 0;">How should we reach you?</h2>
+      <h2 style="margin: 0;">How should we reach you?</h2>
     </div>
 
     <div class="consult-radio-list" role="radiogroup" aria-label="Preferred contact method">
@@ -250,7 +250,7 @@ function renderStep5(root) {
   root.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px;">
       <span class="chwh-label">STEP 5 OF 5</span>
-      <h2 style="font-size: 1.35rem; margin: 0;">Review your request</h2>
+      <h2 style="margin: 0;">Review your request</h2>
     </div>
 
     <div class="pdp-spec-table" style="margin-bottom: 20px;">
@@ -262,7 +262,7 @@ function renderStep5(root) {
       <div class="pdp-spec-row"><span>Results attached</span><span>${consultState.documentMeta ? escapeHtml(consultState.documentMeta.name) : 'None'}</span></div>
     </div>
 
-    <div style="padding: 14px 16px; background: var(--tint); border-radius: 8px; font-size: 0.875rem; color: var(--text); margin-bottom: 20px;">
+    <div style="padding: 14px 16px; background: var(--tint); border-radius: 8px; font-size: var(--type-secondary); color: var(--text); margin-bottom: 20px;">
       <strong style="display: block; color: var(--green-deep); margin-bottom: 4px;">Your note</strong>
       ${escapeHtml(consultState.message)}
     </div>
@@ -322,7 +322,7 @@ function renderConfirmation(root) {
   root.innerHTML = `
     <div style="padding: 28px 24px; background: var(--tint); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 14px;">
       <span class="chwh-label">REQUEST RECEIVED</span>
-      <h2 style="margin: 0; font-size: 1.5rem;">Thank you, ${escapeHtml(consultState.fullName)}.</h2>
+      <h2 style="margin: 0; ">Thank you, ${escapeHtml(consultState.fullName)}.</h2>
       <p style="margin: 0; color: var(--text);">Your consultation request has been received. We will review your note and get back to you within 24 hours.</p>
       <div style="padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; color: var(--green-deep);">
         Reference: ${escapeHtml(consultState.submissionRef)}

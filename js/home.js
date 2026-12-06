@@ -48,7 +48,7 @@ function renderHomepageNumbers() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion || !('IntersectionObserver' in window)) return;
 
-  const nums = grid.querySelectorAll('[data-home-count]');
+  const nums = Array.from(grid.querySelectorAll('[data-home-count]'));
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -56,13 +56,21 @@ function renderHomepageNumbers() {
         const el = entry.target;
         const target = parseInt(el.dataset.homeCount, 10);
         const suffix = el.dataset.homeSuffix || '';
+        const idx = nums.indexOf(el);
         if (Number.isNaN(target)) return;
 
-        const duration = 900;
-        const start = performance.now();
+        el.textContent = `0${suffix}`;
+        const duration = 2600;
+        const delay = Math.max(0, idx) * 140;
+        const start = performance.now() + delay;
+
         const step = (now) => {
+          if (now < start) {
+            requestAnimationFrame(step);
+            return;
+          }
           const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
+          const eased = 1 - Math.pow(1 - t, 2.2);
           el.textContent = `${Math.round(target * eased).toLocaleString('en-US')}${suffix}`;
           if (t < 1) requestAnimationFrame(step);
         };
@@ -70,7 +78,7 @@ function renderHomepageNumbers() {
         observer.unobserve(el);
       });
     },
-    { threshold: 0.3 }
+    { threshold: 0.25 }
   );
 
   nums.forEach((el) => observer.observe(el));

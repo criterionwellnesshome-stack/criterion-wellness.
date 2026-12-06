@@ -50,7 +50,7 @@ function renderCartPage() {
   if (!cart || cart.length === 0) {
     root.innerHTML = `
       <div style="max-width: 560px; padding: 32px 24px; background: var(--tint); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 14px;">
-        <h2 style="font-size: 1.4rem; margin: 0;">Your cart is empty</h2>
+        <h2 style="margin: 0;">Your cart is empty</h2>
         <p style="margin: 0; color: var(--text-muted);">Explore Criterion Life herbal formulas available to order directly, or book a free consultation if you'd like guidance first.</p>
         ${consultationItemsFound ? `
           <div class="callout-brown">
@@ -86,19 +86,19 @@ function renderCartPage() {
         <div class="cart-row-v2">
           <img src="${imgSrc}" alt="${item.name}" class="cart-thumb-v2">
           <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
-            <a href="/product-detail.html?id=${encodeURIComponent(item.id)}" style="font-weight: 600; color: var(--green-deep); font-size: 0.95rem;">${item.name}</a>
-            ${packSize ? `<span style="font-size: 0.8rem; color: var(--text-muted);">${packSize}</span>` : ''}
-            <span style="font-size: 0.85rem; font-weight: 600; color: var(--black);">${formatNaira(unitPrice)} each</span>
+            <a href="/product-detail.html?id=${encodeURIComponent(item.id)}" style="font-weight: 600; color: var(--green-deep); font-size: var(--type-secondary);">${item.name}</a>
+            ${packSize ? `<span style="font-size: var(--type-secondary); color: var(--text-muted);">${packSize}</span>` : ''}
+            <span style="font-size: var(--type-secondary); font-weight: 600; color: var(--black);">${formatNaira(unitPrice)} each</span>
           </div>
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
             <div style="display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;">
-              <button type="button" data-dec="${idx}" aria-label="Decrease quantity" style="width: 36px; height: 36px; border: 0; background: var(--white); color: var(--green-deep); font-size: 1rem; cursor: pointer;">&minus;</button>
-              <span style="min-width: 28px; text-align: center; font-size: 0.875rem; font-weight: 600;">${qty}</span>
-              <button type="button" data-inc="${idx}" aria-label="Increase quantity" style="width: 36px; height: 36px; border: 0; background: var(--white); color: var(--green-deep); font-size: 1rem; cursor: pointer;">+</button>
+              <button type="button" data-dec="${idx}" aria-label="Decrease quantity" style="width: 36px; height: 36px; border: 0; background: var(--white); color: var(--green-deep); font-size: var(--type-title); cursor: pointer;">&minus;</button>
+              <span style="min-width: 28px; text-align: center; font-size: var(--type-secondary); font-weight: 600;">${qty}</span>
+              <button type="button" data-inc="${idx}" aria-label="Increase quantity" style="width: 36px; height: 36px; border: 0; background: var(--white); color: var(--green-deep); font-size: var(--type-title); cursor: pointer;">+</button>
             </div>
             <div style="display: flex; align-items: center; gap: 12px;">
-              <strong style="font-size: 0.9375rem; color: var(--black);">${formatNaira(lineTotal)}</strong>
-              <button type="button" data-remove="${idx}" style="border: 0; background: transparent; color: var(--brown); font-size: 0.78rem; font-weight: 600; cursor: pointer;">Remove</button>
+              <strong style="font-size: var(--type-secondary); color: var(--black);">${formatNaira(lineTotal)}</strong>
+              <button type="button" data-remove="${idx}" style="border: 0; background: transparent; color: var(--brown); font-size: var(--type-chip); font-weight: 600; cursor: pointer;">Remove</button>
             </div>
           </div>
         </div>
@@ -119,11 +119,11 @@ function renderCartPage() {
 
       <aside class="cart-summary-v2">
         <h2 style="font-size: 1.3rem; margin: 0;">Order summary</h2>
-        <div style="display: flex; justify-content: space-between; font-size: 0.9375rem; padding-top: 8px; border-top: 1px solid var(--line);">
+        <div style="display: flex; justify-content: space-between; font-size: var(--type-secondary); padding-top: 8px; border-top: 1px solid var(--line);">
           <span style="color: var(--text-muted);">Subtotal</span>
           <strong style="color: var(--black); font-size: 1.125rem;">${formatNaira(subtotal)}</strong>
         </div>
-        <p style="margin: 0; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.55;">Delivery details and payment confirmation are arranged directly with our team.</p>
+        <p style="margin: 0; font-size: var(--type-secondary); color: var(--text-muted); line-height: 1.55;">Delivery details and payment confirmation are arranged directly with our team.</p>
         <a href="/checkout.html" class="chwh-btn chwh-btn-primary">Proceed to checkout</a>
         <a href="${waOrderUrl}" target="_blank" rel="noopener noreferrer" class="chwh-btn chwh-btn-secondary">Order via WhatsApp</a>
       </aside>

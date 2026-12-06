@@ -86,9 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; justify-content: center;">
           <span class="chwh-label">LATEST &middot; ${art.reading_time_minutes || 4} MIN READ</span>
-          <strong style="font-weight: 600; font-size: 1.15rem; line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
-          ${art.summary ? `<p style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-muted);">${escapeHtml(art.summary)}</p>` : ''}
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.8125rem; color: var(--text-muted);">
+          <strong style="font-weight: 600; font-size: var(--type-title); line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
+          ${art.summary ? `<p style="margin: 0; font-size: var(--type-secondary); line-height: 1.6; color: var(--text-muted);">${escapeHtml(art.summary)}</p>` : ''}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: var(--type-secondary); color: var(--text-muted);">
             <time>${dateStr}</time>
             <span style="font-weight: 600; color: var(--green-deep);">Read article &rarr;</span>
           </div>
@@ -109,10 +109,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>${escapeHtml(art.category_name || 'Article')}</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 5px; flex: 1;">
-          <span class="chwh-label" style="font-size: 0.65rem;">${escapeHtml(catLabel)} &middot; ${art.reading_time_minutes || 4} MIN</span>
-          <strong style="font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
-          ${art.summary ? `<span style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">${escapeHtml(art.summary)}</span>` : ''}
-          <time style="font-size: 0.78rem; color: rgba(0,0,0,0.55);">${dateStr}</time>
+          <span class="chwh-label" style="font-size: var(--type-label);">${escapeHtml(catLabel)} &middot; ${art.reading_time_minutes || 4} MIN</span>
+          <strong style="font-weight: 600; font-size: var(--type-title); line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
+          ${art.summary ? `<span style="font-size: var(--type-secondary); line-height: 1.5; color: var(--text-muted);">${escapeHtml(art.summary)}</span>` : ''}
+          <time style="font-size: var(--type-chip); color: rgba(0,0,0,0.55);">${dateStr}</time>
         </div>
       </a>
     `;
