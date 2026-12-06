@@ -1,0 +1,9 @@
+reset-password.sql
+migrations/
+scripts/
+docs/
+design/reference/
+DESIGN.md
+*.md
+.wrangler/
+node_modules/
