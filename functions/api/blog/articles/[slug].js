@@ -1,4 +1,5 @@
 // /api/blog/articles/[slug].js - Public single published article endpoint
+import { enrichArticle } from '../../../_lib/article-presentation.js';
 
 export async function onRequestGet(context) {
   const db = context.env.DB;
@@ -34,7 +35,7 @@ export async function onRequestGet(context) {
       .first();
 
     if (article) {
-      return new Response(JSON.stringify({ article }), {
+      return new Response(JSON.stringify({ article: enrichArticle(article) }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json',

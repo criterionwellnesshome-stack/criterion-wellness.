@@ -93,37 +93,48 @@ function initFiveGreens() {
   if (panels.length === 0) return;
 
   const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+  let collapsedPanel = null;
 
   function setOpenPanel(targetPanel) {
     panels.forEach((panel) => {
-      const open = panel === targetPanel;
+      const open = targetPanel !== null && panel === targetPanel;
       panel.classList.toggle('is-open', open);
-      panel.setAttribute('aria-expanded', open ? 'true' : 'false');
-      const toggle = panel.querySelector('.fg-panel-toggle');
-      if (toggle) toggle.textContent = open ? '−' : '+';
+      const btn = panel.querySelector('.fg-panel-top');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
   panels.forEach((panel) => {
-    let wasOpenOnDown = false;
+    const btn = panel.querySelector('.fg-panel-top');
+    if (!btn) return;
 
-    panel.addEventListener('pointerdown', () => {
-      wasOpenOnDown = panel.classList.contains('is-open');
+    // Header button toggles open/closed (only "Learn more ->" inside the open body navigates)
+    btn.addEventListener('click', () => {
+      const currentlyOpen = panel.classList.contains('is-open');
+      if (currentlyOpen) {
+        setOpenPanel(null);
+        collapsedPanel = panel;
+      } else {
+        collapsedPanel = null;
+        setOpenPanel(panel);
+      }
     });
 
-    // Desktop hover & keyboard focus opens the panel
+    // Desktop hover & focus widen closed panels (until explicitly collapsed until mouseleave)
     panel.addEventListener('mouseenter', () => {
-      if (isDesktop()) setOpenPanel(panel);
+      if (isDesktop() && collapsedPanel !== panel) {
+        setOpenPanel(panel);
+      }
     });
 
-    panel.addEventListener('focus', () => {
-      if (isDesktop()) setOpenPanel(panel);
+    panel.addEventListener('mouseleave', () => {
+      if (collapsedPanel === panel) {
+        collapsedPanel = null;
+      }
     });
 
-    // Mobile tap: first tap opens closed panel; tapping an already-open panel navigates
-    panel.addEventListener('click', (e) => {
-      if (!isDesktop() && !wasOpenOnDown) {
-        e.preventDefault();
+    btn.addEventListener('focus', () => {
+      if (isDesktop() && collapsedPanel !== panel) {
         setOpenPanel(panel);
       }
     });

@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!res.ok) {
       contentEl.innerHTML = `
-        <div style="text-align: center; padding: 60px 0; color: #c93b2b;">
+        <div style="text-align: center; padding: 60px 0; color: #A33A2E;">
           <h2>Article Not Found</h2>
           <p style="margin-top: 8px;">The requested article may have been unpublished or removed. Return to the <a href="/blog.html">Wellness Blog</a>.</p>
         </div>
@@ -45,6 +45,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     const data = await res.json();
     const article = data.article;
     if (!article) return;
+
+    const FALLBACK_EXCERPTS = {
+      'irregular-periods-and-what-your-menstrual-cycle-may-be-telling-you':
+        "What a changing cycle can say about ovulation, hormones and lifestyle, and when it's worth getting checked.",
+      semenanalysis:
+        'What each line of a semen analysis report means, and why one result is rarely the whole story.',
+    };
+    const metaDescText =
+      article.excerpt ||
+      FALLBACK_EXCERPTS[article.slug] ||
+      article.summary ||
+      article.seo_description ||
+      '';
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    if (metaDescEl && metaDescText) {
+      metaDescEl.setAttribute('content', metaDescText);
+    }
 
     // Populate elements
     document.title = `${article.seo_title || article.title} | The Criterion Holistic Wellness Home`;
@@ -80,7 +97,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     contentEl.innerHTML = article.content || '<p>No content available.</p>';
   } catch (err) {
     contentEl.innerHTML = `
-      <div style="text-align: center; padding: 40px 0; color: #c93b2b;">
+      <div style="text-align: center; padding: 40px 0; color: #A33A2E;">
         <p>Failed to load article content. Please refresh the page.</p>
       </div>
     `;

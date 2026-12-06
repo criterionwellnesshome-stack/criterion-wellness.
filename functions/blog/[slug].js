@@ -1,5 +1,6 @@
 // Cloudflare Pages Function: /blog/:slug
 // Server-Side Rendering (SSR) for clean URLs, search engine SEO, and OpenGraph metadata
+import { enrichArticle } from '../_lib/article-presentation.js';
 
 export async function onRequestGet(context) {
   const db = context.env.DB;
@@ -59,8 +60,9 @@ export async function onRequestGet(context) {
     }
 
     // Format metadata and publication date
+    const enriched = enrichArticle(article);
     const pageTitle = `${article.seo_title || article.title} | The Criterion Holistic Wellness Home`;
-    const metaDescription = article.seo_description || article.summary || '';
+    const metaDescription = enriched.excerpt || article.seo_description || article.summary || '';
     const formattedDate = article.published_at
       ? new Date(article.published_at).toLocaleDateString('en-US', {
           year: 'numeric',

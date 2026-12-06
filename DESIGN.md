@@ -132,7 +132,7 @@ row, except the closing CTA band directly above the footer (separate them with a
 
 **Layout types (pick per section):**
 - **A. Split:** text one side, image slot or video slot the other (stacked on mobile).
-- **B. Numbers band:** 2x2 (mobile) / 4-across (desktop) stat cells between thin brown rules.
+- **B. Numbers band:** 2x2 (mobile) / 4-across (desktop) stat cells inside a single rounded brown frame (`1px solid #8B6A46`, `border-radius: 16px`, white background, `8px` inner padding), with inset thin green hairlines (`--line`) between cells that do not touch the outer brown frame.
 - **C. Line list:** rows divided by hairlines, whole row clickable, chevron at the end. No boxes.
 - **D. Timeline:** numbered steps (vertical line on mobile; 4 columns with Roman numerals I–IV on desktop).
 - **E. Values grid:** short items with a top hairline, on deep green.
@@ -170,11 +170,15 @@ ONLY where listed. Everything else on the site uses the quiet basics further dow
    `M0 22 H110 l8 0 l6 -14 l8 26 l8 -30 l7 18 h12 c6-10 18-10 18 0 c0-10 12-10 18 0 c0 8-18 16-18 16 c0 0-18-8-18-16 M172 22 H320`
    Animate with `stroke-dasharray: 400` and `stroke-dashoffset` 400 → 0.
 2. **Five greens** ("How we can help", homepage only). Five items, five steps of the green scale, in order
-   #1F5E3B, #2C6D48, #3F7F5A, #DCE9E1, #EEF4F0. **Mobile:** stacked bands in one rounded block; closed bands
-   are 56px tall (title + "+"); tapping one opens it (height transition 450ms) to show the description and
-   "Learn more →", and closes the others. The first is open by default. **Desktop:** five panels side by
-   side, 360px tall; the open panel is `flex: 3`, the others `flex: 1`. Hover or focus opens a panel (flex
-   transition 500ms). Each panel is a real link to its condition page, and keyboard focus opens it too.
+   #1F5E3B, #2C6D48, #3F7F5A, #DCE9E1, #EEF4F0. Each band's header row (title + `+`/`−` icon) is a real
+   `<button>` with `aria-expanded` and `aria-controls`; only "Learn more →" inside the open band links to its
+   condition page. Tapping/clicking a closed band (`+`) opens it and closes any other open band; tapping/clicking
+   the open band's header (`−`) closes it so all five bands can be closed at once. Enter and Space toggle the
+   button, the `+`/`−` icon transitions in `200ms`, and height transitions in `450ms` (instant under
+   `prefers-reduced-motion: reduce`). **Mobile:** stacked bands in one rounded block; closed bands are 56px tall;
+   first is open by default. **Desktop:** five panels side by side, 360px tall; the open panel is `flex: 3`, the
+   others `flex: 1`. Hover or focus widens a panel (`500ms`), and clicking an open panel's header collapses it
+   back to equal widths.
 3. **Roofline + filling timeline** ("Understand first. Then guide."). The deep green band has a shallow
    roof-peak top edge taken from the logo's house:
    `clip-path: polygon(0 28px, 50% 0, 100% 28px, 100% 100%, 0 100%)` (48px on desktop). Inside, a 1.5px white
@@ -254,8 +258,10 @@ document.querySelectorAll('[data-reveal]').forEach((el, i) => { el.classList.add
 - **Product card:** pack shot on white 1:1, category label (green-soft), name, price, purchase tag
   ("Order directly" green / "After consultation" brown). Product names always begin "Criterion Life".
 - **Branded cover** (blog articles, courses, video title cards): deep green (or green-soft for
-  alternates) panel, category pill, short Cinzel title in white, faint `logo-white.png` watermark.
-  Built in HTML/CSS from data, so no image file is needed and no design work per post.
+  alternates) panel, category pill top-left, short Cinzel `coverTitle` (at most 4 words) in white bottom-left,
+  and a faint `logo-white.png` watermark (~10% opacity) positioned bottom-right fully inside the cover bounds
+  (never cut off). Featured blog covers use a `16:9` ratio on mobile and `21:9` on desktop. Built in HTML/CSS
+  from data, so no image file is needed and no design work per post.
 - **Note panel:** tint background, deep green text (used on inner pages, e.g. "How testing works with us").
 - **Callout (articles):** 3px brown left rule, small brown uppercase label.
 - **Footer (deep green):** white logo and the line "Understanding your health before deciding the approach."
@@ -346,10 +352,17 @@ Videos & webinars · Courses · Books · Patient stories · Blog) →
 Items that are not ready show an honest status and a notify/waitlist action. They are never faked,
 and never shown as "available". Gut/ulcer handbook and course stay off unless the team confirms them.
 
-**Blog** (`blog-mobile.html`) and **Article** (`article-mobile.html`): as the references. Branded covers,
-reader-facing excerpts, topic chips, a featured latest post, then a list. On articles: Key points, a
-collapsible "In this article", a callout style, an inline CTA box about 60% down, a disclaimer,
-share links, related articles, and the full footer on both pages.
+**Blog** (`blog-mobile.html`) and **Article** (`article-mobile.html`): as the references. Sticky topic bar under
+the header has a solid white background and a `1px` bottom hairline; topic buttons show only sentence-case topic
+names with no article counts, and empty topics are hidden. Featured article uses a `16:9` (mobile) / `21:9`
+(desktop) branded cover with a short `coverTitle` (≤ 4 words), while the full title appears once below the
+cover alongside a reader-facing `excerpt` (1–2 sentences, also used in meta descriptions). "More articles" shows
+rows on mobile (small branded cover with `coverTitle` on the left, category · read time, full title, date) and
+switches on tablet/desktop to a 2–3 column card grid once 3 or more articles exist (staying a list until then).
+Search box, topic bar, featured card, list/grid, and the "Have a question about your own results?" panel all
+align to the full content width (`max-width: 1120px`). On articles: Key points, a collapsible "In this article",
+a callout style, an inline CTA box about 60% down, a disclaimer, share links, related articles, and the full
+footer on both pages.
 
 **About:** hero (white) → our story (text slot + clinic exterior slot) → "Led by Naturopath Oyekole Abdullah
 Andrew", more than 8 years in practice (text only, no photo, no "Founder & CEO" label) → core values (deep

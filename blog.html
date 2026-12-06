@@ -19,19 +19,19 @@
     <div id="nav-placeholder"></div>
 
     <main>
-        <!-- Compact White Blog Hero + Search -->
+        <!-- Compact White Blog Hero + Full-Width Search -->
         <section class="inner-hero" style="padding-bottom: 20px;">
             <div class="chwh-container">
                 <div class="inner-hero-copy">
                     <span class="chwh-label">Blog</span>
                     <h1>Knowledge for a healthier you.</h1>
                     <p>Explore practical health insights, wellness education and guidance to help you make more informed decisions about your health.</p>
-
-                    <label class="blog-search-box">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7F5A" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-                        <input type="search" id="blogSearchInput" placeholder="Search articles" aria-label="Search articles">
-                    </label>
                 </div>
+
+                <label class="blog-search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7F5A" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+                    <input type="search" id="blogSearchInput" placeholder="Search articles" aria-label="Search articles">
+                </label>
             </div>
         </section>
 
@@ -49,16 +49,16 @@
             <div class="chwh-container">
                 <div id="blogFeaturedArticle"></div>
 
-                <div id="blogGrid" class="blog-list-v2">
+                <div id="blogGrid" class="blog-more">
                     <p style="color: var(--text-muted); padding: 24px 0;">Loading articles...</p>
                 </div>
 
                 <div id="blogPagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 32px;"></div>
 
-                <!-- Tint CTA Panel -->
-                <div style="margin-top: 40px; padding: 28px 24px; border-radius: 12px; background: var(--tint); display: flex; flex-direction: column; gap: 12px; max-width: 720px;">
-                    <h2 style="margin: 0;">Have a question about your own results?</h2>
-                    <p style="margin: 0; font-size: var(--type-secondary); color: var(--text-muted);">Articles explain the general picture. For your situation, talk to us. The consultation is free.</p>
+                <!-- Full Content Width Tint CTA Panel -->
+                <div class="blog-cta-panel">
+                    <h2>Have a question about your own results?</h2>
+                    <p>Articles explain the general picture. For your situation, talk to us. The consultation is free.</p>
                     <div class="cta-stack" style="margin-top: 4px;">
                         <a href="/consultation.html" class="chwh-btn chwh-btn-primary">Book a free consultation</a>
                         <p class="cta-wa-quiet">Prefer to talk first? <a href="https://wa.me/2349012367492?text=Hello%20Criterion%20Holistic%20Wellness%20Home%2C%20I%20have%20a%20question%20about%20my%20results." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>

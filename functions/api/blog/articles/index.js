@@ -1,4 +1,5 @@
 // /api/blog/articles/index.js - Public published articles list
+import { enrichArticle } from '../../../_lib/article-presentation.js';
 
 export async function onRequestGet(context) {
   const db = context.env.DB;
@@ -57,10 +58,11 @@ export async function onRequestGet(context) {
     `;
 
     const { results } = await db.prepare(querySql).bind(...params, limit, offset).all();
+    const articles = (results || []).map(enrichArticle);
 
     return new Response(
       JSON.stringify({
-        articles: results || [],
+        articles,
         pagination: {
           page,
           limit,

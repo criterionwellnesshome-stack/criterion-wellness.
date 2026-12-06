@@ -18,6 +18,7 @@ export async function onRequestGet(context) {
          INNER JOIN articles a ON a.category_id = c.id
          WHERE a.publication_status = 'published'
          GROUP BY c.id
+         HAVING COUNT(a.id) > 0
          ORDER BY c.display_order ASC, c.name ASC`
       )
       .all();

@@ -1,4 +1,73 @@
-// js/blog.js — Stage 6 Public Blog Controller (matches blog-mobile.html & DESIGN.md, uses existing CMS APIs)
+// js/blog.js — Stage 6 & Section 8 Public Blog Controller
+
+const ARTICLE_OVERRIDES = {
+  'irregular-periods-and-what-your-menstrual-cycle-may-be-telling-you': {
+    coverTitle: 'Irregular periods',
+    excerpt:
+      "What a changing cycle can say about ovulation, hormones and lifestyle, and when it's worth getting checked.",
+  },
+  semenanalysis: {
+    coverTitle: 'Reading a semen analysis',
+    excerpt:
+      'What each line of a semen analysis report means, and why one result is rarely the whole story.',
+  },
+};
+
+const TRAILING_CONNECTORS = new Set([
+  'and',
+  'or',
+  'of',
+  'the',
+  'to',
+  'a',
+  'an',
+  'for',
+  'in',
+  'on',
+  'with',
+  'what',
+  'may',
+  'your',
+]);
+
+const KNOWN_ACRONYMS = new Set(['PCOS', 'IVF', 'IUI', 'STI', 'STIS', 'PID', 'UTI', 'DNA', 'CHWH']);
+
+function toSentenceCase(label) {
+  const words = String(label || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return '';
+  return words
+    .map((word, idx) => {
+      const upper = word.toUpperCase();
+      if (KNOWN_ACRONYMS.has(upper)) return upper;
+      if (idx === 0) return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      return word.toLowerCase();
+    })
+    .join(' ');
+}
+
+function getCoverTitle(art) {
+  if (art?.coverTitle) return art.coverTitle;
+  const override = ARTICLE_OVERRIDES[art?.slug];
+  if (override?.coverTitle) return override.coverTitle;
+
+  const words = String(art?.title || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 4);
+
+  while (words.length > 2 && TRAILING_CONNECTORS.has(words[words.length - 1].toLowerCase())) {
+    words.pop();
+  }
+  return words.join(' ');
+}
+
+function getExcerpt(art) {
+  if (art?.excerpt) return art.excerpt;
+  const override = ARTICLE_OVERRIDES[art?.slug];
+  if (override?.excerpt) return override.excerpt;
+  return art?.summary || art?.seo_description || '';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const featuredEl = document.getElementById('blogFeaturedArticle');
@@ -38,12 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/blog/categories');
       if (!res.ok) return;
       const data = await res.json();
-      const categories = data.categories || [];
+      const categories = (data.categories || []).filter(
+        (cat) => Number(cat.published_article_count) > 0
+      );
 
       let html = `<button type="button" class="chip ${!currentCategory ? 'is-active' : ''}" data-category="">All</button>`;
       categories.forEach((cat) => {
         const isActive = currentCategory === cat.slug;
-        html += `<button type="button" class="chip ${isActive ? 'is-active' : ''}" data-category="${escapeAttr(cat.slug)}">${escapeHtml(cat.name)} (${cat.published_article_count})</button>`;
+        const topicName = toSentenceCase(cat.name);
+        html += `<button type="button" class="chip ${isActive ? 'is-active' : ''}" data-category="${escapeAttr(cat.slug)}">${escapeHtml(topicName)}</button>`;
       });
 
       categoriesPillsEl.innerHTML = html;
@@ -75,44 +147,50 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!featuredEl || !art) return;
     const dateStr = formatDate(art.published_at);
     const articleUrl = `/blog/${encodeURIComponent(art.slug)}`;
-    const catLabel = (art.category_name || 'Wellness').toUpperCase();
+    const catName = toSentenceCase(art.category_name || 'Wellness');
+    const coverTitle = getCoverTitle(art);
+    const excerpt = getExcerpt(art);
 
     featuredEl.innerHTML = `
       <a href="${articleUrl}" class="blog-featured-v2">
-        <div class="branded-cover" style="border-radius: 0; min-height: 220px;">
+        <div class="branded-cover blog-featured-cover">
           <img src="/design/assets/logo-white.png" alt="" class="branded-cover-watermark" aria-hidden="true">
-          <span class="branded-cover-pill">${escapeHtml(catLabel)}</span>
-          <span class="branded-cover-title">${escapeHtml(art.title)}</span>
+          <span class="branded-cover-pill">${escapeHtml(catName)}</span>
+          <span class="branded-cover-title">${escapeHtml(coverTitle)}</span>
         </div>
-        <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; justify-content: center;">
+        <div class="blog-featured-body">
           <span class="chwh-label">LATEST &middot; ${art.reading_time_minutes || 4} MIN READ</span>
-          <strong style="font-weight: 600; font-size: var(--type-title); line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
-          ${art.summary ? `<p style="margin: 0; font-size: var(--type-secondary); line-height: 1.6; color: var(--text-muted);">${escapeHtml(art.summary)}</p>` : ''}
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: var(--type-secondary); color: var(--text-muted);">
+          <strong class="blog-featured-title">${escapeHtml(art.title)}</strong>
+          ${excerpt ? `<p class="blog-featured-excerpt">${escapeHtml(excerpt)}</p>` : ''}
+          <div class="blog-featured-meta">
             <time>${dateStr}</time>
-            <span style="font-weight: 600; color: var(--green-deep);">Read article &rarr;</span>
+            <span class="blog-featured-cta">Read article &rarr;</span>
           </div>
         </div>
       </a>
     `;
   }
 
-  function renderRow(art, idx) {
+  function renderMoreItem(art, idx, showPill) {
     const dateStr = formatDate(art.published_at);
     const articleUrl = `/blog/${encodeURIComponent(art.slug)}`;
-    const catLabel = (art.category_name || 'Wellness').toUpperCase();
-    const bgStyle = idx % 2 === 0 ? 'background-color: var(--green-soft);' : 'background-color: var(--green-deep);';
+    const catName = toSentenceCase(art.category_name || 'Wellness');
+    const coverTitle = getCoverTitle(art);
+    const excerpt = getExcerpt(art);
+    const softClass = idx % 2 === 1 ? ' blog-row-cover--soft' : '';
 
     return `
-      <a href="${articleUrl}" class="blog-list-item-v2">
-        <div class="blog-list-thumb-v2" style="${bgStyle}">
-          <span>${escapeHtml(art.category_name || 'Article')}</span>
+      <a href="${articleUrl}" class="blog-row">
+        <div class="blog-row-cover${softClass}">
+          <img src="/design/assets/logo-white.png" alt="" class="branded-cover-watermark" aria-hidden="true">
+          ${showPill ? `<span class="branded-cover-pill">${escapeHtml(catName)}</span>` : ''}
+          <span class="blog-row-cover-title">${escapeHtml(coverTitle)}</span>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 5px; flex: 1;">
-          <span class="chwh-label" style="font-size: var(--type-label);">${escapeHtml(catLabel)} &middot; ${art.reading_time_minutes || 4} MIN</span>
-          <strong style="font-weight: 600; font-size: var(--type-title); line-height: 1.35; color: var(--green-deep);">${escapeHtml(art.title)}</strong>
-          ${art.summary ? `<span style="font-size: var(--type-secondary); line-height: 1.5; color: var(--text-muted);">${escapeHtml(art.summary)}</span>` : ''}
-          <time style="font-size: var(--type-chip); color: rgba(0,0,0,0.55);">${dateStr}</time>
+        <div class="blog-row-body">
+          <span class="chwh-label">${escapeHtml(catName)} &middot; ${art.reading_time_minutes || 4} min read</span>
+          <strong class="blog-row-title">${escapeHtml(art.title)}</strong>
+          ${excerpt ? `<span class="blog-row-excerpt">${escapeHtml(excerpt)}</span>` : ''}
+          <time class="blog-row-date">${dateStr}</time>
         </div>
       </a>
     `;
@@ -121,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function loadArticles() {
     if (!gridEl) return;
     if (featuredEl) featuredEl.innerHTML = '';
+    gridEl.className = 'blog-more';
     gridEl.innerHTML = `<p style="color: var(--text-muted); padding: 24px 0;">Loading articles...</p>`;
 
     try {
@@ -166,9 +245,20 @@ document.addEventListener('DOMContentLoaded', () => {
         remaining = articles.slice(1);
       }
 
-      gridEl.innerHTML = remaining.length > 0
-        ? `<h2 style="font-size: 1.25rem; margin: 0 0 8px;">More articles</h2>${remaining.map(renderRow).join('')}`
-        : '';
+      if (remaining.length > 0) {
+        const totalCount = Number(pagination.total ?? articles.length);
+        const useGrid = totalCount >= 3 && remaining.length >= 2;
+        const gridColsClass = remaining.length >= 3 ? 'blog-more--cols-3' : '';
+        gridEl.className = useGrid ? `blog-more blog-more--grid ${gridColsClass}`.trim() : 'blog-more blog-more--list';
+        gridEl.innerHTML = `
+          <h2 class="blog-more-head">More articles</h2>
+          <div class="blog-more-items">
+            ${remaining.map((art, i) => renderMoreItem(art, i, useGrid)).join('')}
+          </div>
+        `;
+      } else {
+        gridEl.innerHTML = '';
+      }
 
       renderPagination(pagination);
     } catch {
